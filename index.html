@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frank She — Senior Full Stack AI Engineer</title>
+<meta name="description" content="Frank She is a backend-focused full stack engineer who builds LLM gateways, permission-aware retrieval and search infrastructure. Previously at Workday and Yelp.">
+<meta property="og:title" content="Frank She — Senior Full Stack AI Engineer">
+<meta property="og:description" content="LLM gateways, permission-aware RAG and search infrastructure. Previously Workday, Yelp, Inkling, MeridianLink.">
+<meta name="theme-color" content="#0E1B3D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #0E1B3D;
+    --night-2: #15265A;
+    --night-line: rgba(196, 210, 255, .14);
+    --paper: #F2F4F7;
+    --panel: #FFFFFF;
+    --ink: #1B2A41;
+    --ink-soft: #4A5A72;
+    --mist: #A9B7D6;
+    --rule: #D5DCE6;
+    --cobalt: #2B50E0;
+    --signal: #6F8CFF;
+    --teal: #0F8B8D;
+    --mint: #3FD2B0;
+    --crimson: #D23C4F;
+    --rose: #FF6B7D;
+    --amber: #F5B83D;
+    --slate: #6B7A90;
+    --sans: "Schibsted Grotesk", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+    --wrap: 1200px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 32px; }
+
+  /* ================= HERO ================= */
+  .hero {
+    background:
+      radial-gradient(1100px 600px at 85% 30%, rgba(111,140,255,.20), transparent 60%),
+      var(--night);
+    color: var(--paper);
+    position: relative;
+    overflow: hidden;
+    padding-bottom: 96px;
+  }
+  /* the same year-grid the career trace uses, faint behind the hero */
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(to right, var(--night-line) 1px, transparent 1px);
+    background-size: calc(100% / 11) 100%;
+    mask-image: linear-gradient(to bottom, #000 30%, transparent 95%);
+    pointer-events: none;
+  }
+  .hero :focus-visible { outline-color: #9DB3FF; }
+  .hero > .wrap { position: relative; }
+
+  .bar { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; font-size: 15px; }
+  .bar strong { font-weight: 700; }
+  .status { display: inline-flex; align-items: center; gap: 8px; color: var(--mist); margin-left: 18px; font-weight: 400; }
+  .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(63,210,176,.18); }
+  .bar nav { display: flex; gap: 26px; }
+  .bar nav a { text-decoration: none; color: var(--mist); }
+  .bar nav a:hover { color: var(--paper); }
+
+  .hero-name {
+    font-size: clamp(76px, 15.5vw, 232px);
+    line-height: .8;
+    font-weight: 900;
+    letter-spacing: -0.06em;
+    margin: 56px 0 0 -0.05em;
+    white-space: nowrap;
+  }
+  .hero-name span { display: block; }
+  .hero-name span + span { color: transparent; -webkit-text-stroke: 2px var(--signal); }
+
+  .hero-grid { display: grid; grid-template-columns: 1fr 1.08fr; gap: 64px; align-items: start; margin-top: 56px; }
+  .lede { font-size: clamp(22px, 2.3vw, 30px); line-height: 1.3; font-weight: 500; letter-spacing: -0.02em; max-width: 24ch; margin: 0 0 22px; }
+  .sub { color: var(--mist); max-width: 44ch; margin: 0 0 30px; font-size: 16.5px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; padding: 12px 20px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1.5px solid rgba(242,244,247,.35); }
+  .btn:hover { border-color: var(--paper); }
+  .btn.primary { background: var(--paper); color: var(--night); border-color: var(--paper); }
+  .btn.primary:hover { background: #fff; }
+  .facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 32px; margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--night-line); flex-wrap: wrap; }
+  .facts div { font-size: 14px; color: var(--mist); line-height: 1.35; }
+  .facts b { display: block; font-size: 30px; color: var(--paper); font-weight: 800; letter-spacing: -0.03em; }
+
+  /* ---- live gateway console ---- */
+  .console {
+    background: linear-gradient(180deg, var(--night-2), #11204B);
+    border: 1px solid rgba(196,210,255,.18);
+    border-radius: 18px;
+    box-shadow: 0 40px 80px -30px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.06);
+    font-family: var(--mono);
+    font-size: 13px;
+    overflow: hidden;
+  }
+  .c-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--night-line); color: var(--mist); }
+  .c-head b { color: var(--paper); font-weight: 500; }
+  .c-tabs { display: flex; gap: 6px; padding: 14px 18px 0; flex-wrap: wrap; }
+  .c-tabs button {
+    font: 500 13px var(--sans); color: var(--mist); background: transparent;
+    border: 1px solid var(--night-line); border-radius: 999px; padding: 6px 12px; cursor: pointer;
+  }
+  .c-tabs button:hover { color: var(--paper); border-color: rgba(196,210,255,.4); }
+  .c-tabs button[aria-pressed="true"] { background: var(--paper); color: var(--night); border-color: var(--paper); }
+  .c-req { padding: 16px 18px 18px; border-bottom: 1px solid var(--night-line); }
+  .c-meta { color: var(--mist); font-size: 12px; margin-bottom: 8px; }
+  .c-prompt { font: 500 17px/1.45 var(--sans); color: var(--paper); margin: 0; min-height: 50px; }
+  .pii { border-radius: 4px; transition: background .35s, color .35s; }
+  .redacted .pii { background: rgba(255,107,125,.18); color: var(--rose); font-family: var(--mono); font-size: 14px; padding: 1px 5px; }
+  .pii .real { }
+  .pii .mask { display: none; }
+  .redacted .pii .real { display: none; }
+  .redacted .pii .mask { display: inline; }
+
+  .c-steps { list-style: none; margin: 0; padding: 10px 0; }
+  .c-steps li {
+    display: grid; grid-template-columns: 18px 1fr auto; gap: 12px; align-items: start;
+    padding: 7px 18px; opacity: .28; transition: opacity .3s;
+  }
+  .c-steps li.on { opacity: 1; }
+  .c-steps .dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; border: 1.5px solid var(--mist); }
+  .c-steps li.on.ok .dot { background: var(--mint); border-color: var(--mint); }
+  .c-steps li.on.stop .dot { background: var(--rose); border-color: var(--rose); }
+  .c-steps li.on.wait .dot { background: var(--amber); border-color: var(--amber); }
+  .c-steps .lbl { color: var(--paper); font-family: var(--sans); font-weight: 600; font-size: 14.5px; line-height: 1.35; }
+  .c-steps .det { display: block; color: var(--mist); font-family: var(--mono); font-size: 12px; font-weight: 400; margin-top: 1px; }
+  .c-steps li.on.stop .det { color: var(--rose); }
+  .c-steps li.on.wait .det { color: var(--amber); }
+  .c-steps .ms { color: var(--mist); font-size: 12px; padding-top: 2px; }
+  .c-out { margin: 0 18px 18px; padding: 14px 16px; border-radius: 10px; background: rgba(8,16,40,.55); border: 1px solid var(--night-line); min-height: 74px; }
+  .c-out .who { color: var(--mist); font-size: 11.5px; display: block; margin-bottom: 4px; }
+  .c-out .txt { font: 500 15.5px/1.45 var(--sans); color: var(--paper); }
+  .c-out .txt .tok { color: var(--rose); font-family: var(--mono); font-size: 13.5px; }
+  .caret { display: inline-block; width: 8px; height: 1.05em; background: var(--signal); vertical-align: -2px; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .c-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 0 18px 16px; color: var(--mist); font-family: var(--sans); font-size: 12.5px; }
+  .c-foot button { font: 600 13px var(--sans); color: var(--paper); background: none; border: 0; cursor: pointer; padding: 4px 0; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(242,244,247,.4); }
+
+  /* ================= SECTIONS ================= */
+  .section { padding: 120px 0 0; }
+  .section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 36px; }
+  .section-head h2 { font-size: clamp(36px, 5vw, 64px); font-weight: 900; letter-spacing: -0.045em; line-height: .98; margin: 0; }
+  .section-head p { margin: 0; color: var(--ink-soft); max-width: 46ch; font-size: 16.5px; justify-self: end; }
+
+  /* ---------- trace ---------- */
+  .trace { background: var(--panel); border: 1px solid var(--rule); border-radius: 18px; overflow: hidden; font-family: var(--mono); font-size: 13px; box-shadow: 0 30px 60px -40px rgba(27,42,65,.35); }
+  .trace-top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 14px 22px; border-bottom: 1px solid var(--rule); color: var(--ink-soft); background: #F8F9FB; }
+  .trace-top b { color: var(--ink); font-weight: 500; }
+  .t-row, .t-axis { display: grid; grid-template-columns: 300px 1fr 90px; align-items: center; }
+  .t-axis { border-bottom: 1px solid var(--rule); color: var(--slate); font-size: 11.5px; height: 36px; }
+  .t-axis .ticks { position: relative; height: 100%; }
+  .t-axis .ticks span { position: absolute; top: 50%; transform: translate(-50%, -50%); }
+  .t-axis > div:first-child { padding-left: 22px; }
+  .t-axis > div:last-child { text-align: right; padding-right: 22px; }
+  .t-row { border-bottom: 1px solid #EEF1F5; min-height: 54px; cursor: pointer; }
+  .t-row:hover { background: #F6F8FB; }
+  .t-label { display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 22px; min-width: 0; }
+  .t-label .chev { width: 14px; flex: none; color: var(--slate); transition: transform .2s; }
+  .t-row[aria-expanded="true"] .chev { transform: rotate(90deg); }
+  .t-label .dot { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+  .t-label .stack { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+  .t-label .name { font-family: var(--sans); font-weight: 800; font-size: 16px; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .t-label .role { color: var(--ink-soft); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .t-row.child { min-height: 42px; }
+  .t-row.child .t-label { padding-left: 48px; }
+  .t-row.child .name { font-weight: 500; font-size: 14px; }
+  .t-lane { position: relative; height: 54px; background-image: var(--gridlines); }
+  .t-row.child .t-lane { height: 42px; }
+  .t-span { position: absolute; top: 50%; height: 20px; transform: translateY(-50%); border-radius: 5px; }
+  .t-row.child .t-span { height: 10px; opacity: .5; }
+  .t-dur { text-align: right; padding-right: 22px; color: var(--ink-soft); }
+  .t-detail { display: none; padding: 6px 22px 26px 48px; font-family: var(--sans); font-size: 15.5px; border-bottom: 1px solid #EEF1F5; }
+  .t-row[aria-expanded="true"] + .t-detail { display: block; }
+  .t-detail ul { margin: 0; padding: 0; list-style: none; max-width: 78ch; }
+  .t-detail li { position: relative; padding-left: 20px; margin: 0 0 8px; }
+  .t-detail li::before { content: ""; position: absolute; left: 2px; top: .66em; width: 9px; height: 2px; background: var(--c, var(--ink)); }
+  .t-detail .where { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); margin: 0 0 12px; }
+
+  /* ---------- work ---------- */
+  .work { border-top: 3px solid var(--ink); }
+  .item { display: grid; grid-template-columns: 90px 1fr 1.3fr; gap: 36px; padding: 36px 0; border-bottom: 1px solid var(--rule); align-items: start; }
+  .item .big { font-size: 44px; font-weight: 900; letter-spacing: -0.05em; line-height: .9; color: var(--cobalt); }
+  .item .big small { display: block; font-size: 12px; letter-spacing: 0; font-weight: 500; color: var(--ink-soft); margin-top: 8px; line-height: 1.3; }
+  .item .glyph { width: 52px; height: 52px; color: var(--cobalt); }
+  .item h3 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.03em; line-height: 1.12; font-weight: 800; }
+  .item .org { color: var(--ink-soft); font-size: 15px; }
+  .item p { margin: 0; max-width: 62ch; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .tags span { font-size: 13px; padding: 3px 11px; border-radius: 999px; background: #E4E9F0; }
+
+  /* ---------- skills ---------- */
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 3px solid var(--ink); }
+  .skills > div { padding: 26px 28px 30px 0; border-bottom: 1px solid var(--rule); }
+  .skills h3 { font-size: 18px; margin: 0 0 10px; letter-spacing: -0.01em; }
+  .skills ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+  .skills li { font-size: 14.5px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--panel); }
+
+  /* ---------- contact ---------- */
+  .contact { margin-top: 140px; background: var(--night); color: var(--paper); padding: 110px 0 44px; position: relative; overflow: hidden; }
+  .contact h2 { font-size: clamp(48px, 9vw, 132px); font-weight: 900; letter-spacing: -0.06em; line-height: .88; margin: 0 0 40px; }
+  .contact h2 span { display: block; color: transparent; -webkit-text-stroke: 2px var(--signal); }
+  .contact .lines { display: flex; flex-wrap: wrap; gap: 12px 32px; font-size: 19px; }
+  .contact .lines a { text-decoration-color: rgba(242,244,247,.35); text-underline-offset: 6px; }
+  .contact .lines a:hover { text-decoration-color: var(--paper); }
+  .contact .fine { margin-top: 96px; padding-top: 22px; border-top: 1px solid var(--night-line); display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; color: var(--mist); font-size: 14px; }
+  .contact :focus-visible { outline-color: #9DB3FF; }
+
+  @media (prefers-reduced-motion: reduce) { .caret { animation: none; } * { transition: none !important; } }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 980px) {
+    .hero-grid, .section-head { grid-template-columns: 1fr; gap: 36px; }
+    .section-head p { justify-self: start; }
+    .item { grid-template-columns: 70px 1fr; }
+    .item > :last-child { grid-column: 2; }
+    .skills { grid-template-columns: 1fr 1fr; }
+    .t-row, .t-axis { grid-template-columns: 210px 1fr 72px; }
+  }
+  @media (max-width: 620px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 18px; }
+    .bar nav, .status { display: none; }
+    .hero-name { margin-top: 28px; }
+    .hero-name span + span { -webkit-text-stroke-width: 1.5px; }
+    .item { grid-template-columns: 1fr; gap: 14px; }
+    .item > :last-child { grid-column: auto; }
+    .skills { grid-template-columns: 1fr; }
+    .t-row, .t-axis { grid-template-columns: 1fr 64px; }
+    .t-axis .ticks, .t-axis > div:first-child { display: none; }
+    .t-axis { grid-template-columns: 1fr; }
+    .t-lane { grid-column: 1 / -1; grid-row: 2; height: 24px !important; margin: -6px 22px 12px; }
+    .t-row.child .t-lane { margin-left: 48px; }
+    .t-detail { padding-left: 22px; }
+    .c-steps .ms { display: none; }
+    .c-steps li { grid-template-columns: 18px 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="bar">
+      <div><strong>Frank She</strong><span class="status"><i></i>Open to senior AI engineering roles</span></div>
+      <nav aria-label="Sections">
+        <a href="#career">Career</a>
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+
+    <h1 class="hero-name" aria-label="Frank She"><span>Frank</span><span>She</span></h1>
+
+    <div class="hero-grid">
+      <div>
+        <p class="lede">I build the backend that enterprise AI runs on.</p>
+        <p class="sub">Senior full stack AI engineer, backend-focused, in Java, Python and TypeScript. At Workday I built the AI Gateway and the retrieval, tool-calling and evaluation behind Illuminate agents. Before that, Yelp search.</p>
+        <div class="actions">
+          <a class="btn primary" href="mailto:shefrank000@gmail.com">Email me</a>
+          <a class="btn" href="https://www.linkedin.com/in/frank-she-91ba78438" rel="noopener">LinkedIn</a>
+          <a class="btn" href="resume.pdf" download>Download résumé</a>
+        </div>
+        <div class="facts">
+          <div><b>~25%</b>faster search p99 at Yelp</div>
+          <div><b>30→10</b>minutes per Extend deploy</div>
+          <div><b>~500</b>prompts gating each release</div>
+        </div>
+      </div>
+
+      <!-- Live gateway console: the signature moment -->
+      <section class="console" aria-labelledby="console-h">
+        <div class="c-head"><span id="console-h">AI Gateway · <b>request path</b></span><span id="c-total">0 ms</span></div>
+        <div class="c-tabs" role="group" aria-label="Choose a request">
+          <button type="button" data-s="0" aria-pressed="true">Ask about leave</button>
+          <button type="button" data-s="1" aria-pressed="false">Ask for a salary</button>
+          <button type="button" data-s="2" aria-pressed="false">Request a raise</button>
+        </div>
+        <div class="c-req">
+          <div class="c-meta" id="c-meta"></div>
+          <p class="c-prompt" id="c-prompt"></p>
+        </div>
+        <ol class="c-steps" id="c-steps" aria-live="polite"></ol>
+        <div class="c-out"><span class="who" id="c-who">response</span><span class="txt" id="c-out"></span></div>
+        <div class="c-foot"><span>How the systems I built handle a request. Example data.</span><button type="button" id="c-replay">Replay</button></div>
+      </section>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="section" id="career" aria-labelledby="career-h">
+    <div class="section-head">
+      <h2 id="career-h">Ten years,<br>as a trace</h2>
+      <p>Each company is a span. Nested spans are projects with known dates. Select a row to see what happened inside it.</p>
+    </div>
+    <div class="trace" id="trace">
+      <div class="trace-top"><span>trace <b>frank.she/career</b></span><span>4 services · <b id="total-dur"></b> on the job</span></div>
+      <div class="t-axis" aria-hidden="true"><div>span</div><div class="ticks" id="ticks"></div><div>duration</div></div>
+      <div id="rows"></div>
+    </div>
+  </section>
+
+  <section class="section" id="work" aria-labelledby="work-h">
+    <div class="section-head">
+      <h2 id="work-h">Selected<br>work</h2>
+      <p>Systems I designed or led, and what changed because of them.</p>
+    </div>
+    <div class="work">
+      <article class="item">
+        <svg class="glyph" viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M26 6l16 6v12c0 10-7 18-16 22-9-4-16-12-16-22V12z"/><path d="M19 26l5 5 9-10"/></svg>
+        <div><h3>Permission-aware RAG for Illuminate agents</h3><div class="org">Workday</div></div>
+        <div>
+          <p>Indexed Workday business objects for vector search, then enforced each user's security groups at query time, so an agent only retrieves HR data the person asking is allowed to see.</p>
+          <div class="tags"><span>RAG</span><span>Embeddings</span><span>Vector search</span><span>Java</span></div>
+        </div>
+      </article>
+      <article class="item">
+        <svg class="glyph" viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="6" y="10" width="24" height="16" rx="3"/><path d="M30 18h8a4 4 0 014 4v6"/><rect x="22" y="28" width="24" height="16" rx="3"/><path d="M28 36h12"/></svg>
+        <div><h3>Agent function calling into Workday APIs</h3><div class="org">Workday · system design lead</div></div>
+        <div>
+          <p>Designed how agents call Workday REST APIs through the Agent Gateway: JSON-schema validation on every tool call, audit logging, and a human approval step before any write action.</p>
+          <div class="tags"><span>AI agents</span><span>Function calling</span><span>REST</span><span>Guardrails</span></div>
+        </div>
+      </article>
+      <article class="item">
+        <div class="big">~500<small>labeled prompts</small></div>
+        <div><h3>LLM evaluation in CI/CD</h3><div class="org">Workday</div></div>
+        <div>
+          <p>A Dockerized Python pipeline that scores groundedness, refusal accuracy and latency, and blocks a release when quality regresses.</p>
+          <div class="tags"><span>Python</span><span>LLM evaluation</span><span>Docker</span><span>CI/CD</span></div>
+        </div>
+      </article>
+      <article class="item">
+        <div class="big">−25%<small>search p99</small></div>
+        <div><h3>Search indexing moved to Nrtsearch</h3><div class="org">Yelp</div></div>
+        <div>
+          <p>Moved business-search indexing from Elasticsearch to Nrtsearch, Yelp's Lucene-based engine: Python Kafka consumers stream updates over gRPC to Java indexers on Kubernetes. Shadow traffic before each cutover caught ranking gaps early.</p>
+          <div class="tags"><span>Lucene</span><span>Kafka</span><span>gRPC</span><span>Kubernetes</span></div>
+        </div>
+      </article>
+      <article class="item">
+        <div class="big">3×<small>faster deploys</small></div>
+        <div><h3>App deploys on Workday Extend</h3><div class="org">Workday · 2022–23</div></div>
+        <div>
+          <p>Shipped Java REST APIs and React/TypeScript developer-console screens on Canvas Kit that took app deployment from about 30 minutes to 10.</p>
+          <div class="tags"><span>Java</span><span>React</span><span>TypeScript</span><span>Canvas Kit</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="skills" aria-labelledby="skills-h">
+    <div class="section-head"><h2 id="skills-h">Tools I<br>work with</h2><p>Strongest in Java and Python on the backend, with React and TypeScript when the feature needs a screen.</p></div>
+    <div class="skills">
+      <div><h3>AI and LLMs</h3><ul><li>LLM integration</li><li>RAG</li><li>Embeddings</li><li>Vector search</li><li>Function calling</li><li>AI agents</li><li>Evaluation</li><li>Guardrails</li><li>Prompt engineering</li></ul></div>
+      <div><h3>Languages</h3><ul><li>Java</li><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>SQL</li><li>C#</li></ul></div>
+      <div><h3>Backend</h3><ul><li>REST API design</li><li>gRPC</li><li>Microservices</li><li>Distributed systems</li><li>Event-driven</li><li>Kafka</li><li>.NET</li></ul></div>
+      <div><h3>Data and search</h3><ul><li>PostgreSQL</li><li>MySQL</li><li>SQL Server</li><li>Lucene</li><li>Elasticsearch</li></ul></div>
+      <div><h3>Cloud and DevOps</h3><ul><li>AWS</li><li>Docker</li><li>Kubernetes</li><li>CI/CD</li></ul></div>
+      <div><h3>Frontend</h3><ul><li>React</li><li>TypeScript</li><li>Workday Canvas Kit</li></ul></div>
+    </div>
+  </section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's build<span>something real.</span></h2>
+    <div class="lines">
+      <a href="mailto:shefrank000@gmail.com">shefrank000@gmail.com</a>
+      <a href="https://www.linkedin.com/in/frank-she-91ba78438" rel="noopener">LinkedIn</a>
+      <a href="resume.pdf" download>Résumé (PDF)</a>
+    </div>
+    <div class="fine">
+      <span>B.S. Computer Science, UCLA, 2016</span>
+      <span>Hercules, California</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ================= Gateway console ================= */
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const P = (real, mask) => `<span class="pii"><span class="real">${real}</span><span class="mask">${mask}</span></span>`;
+  const scenarios = [
+    {
+      meta: "tenant acme-corp · user hr_partner · groups HR, Absence",
+      prompt: `Summarize ${P("Maria Lopez", "[PERSON_1]")}'s leave balance. Her SSN is ${P("512-44-9087", "[SSN]")}.`,
+      steps: [
+        ["ok", "Tenant-scoped auth", "acme-corp verified", 8],
+        ["ok", "PII redaction", "2 entities masked before the model", 14, "redact"],
+        ["ok", "Token quota", "1,180 of 50,000 tokens used today", 2],
+        ["ok", "Permission-aware retrieval", "3 of 3 documents allowed", 41],
+        ["ok", "LLM routing", "sent to the summarization model", 612],
+      ],
+      who: "model response",
+      out: `<span class="tok">[PERSON_1]</span> has 11.5 days of leave left and one request waiting for approval.`
+    },
+    {
+      meta: "tenant acme-corp · user hr_partner · groups HR, Absence",
+      prompt: `What is ${P("Dana Whitfield", "[PERSON_1]")}'s current salary?`,
+      steps: [
+        ["ok", "Tenant-scoped auth", "acme-corp verified", 7],
+        ["ok", "PII redaction", "1 entity masked", 11, "redact"],
+        ["ok", "Token quota", "1,204 of 50,000 tokens used today", 2],
+        ["stop", "Permission-aware retrieval", "4 found, 4 removed: needs Compensation group", 38],
+        ["ok", "LLM routing", "answered without restricted data", 344],
+      ],
+      who: "model response",
+      out: `I can't share that. Compensation records need the Compensation security group.`
+    },
+    {
+      meta: "tenant acme-corp · user manager_ops · groups Manager",
+      prompt: `Give ${P("Sam Ortiz", "[PERSON_1]")} a 5% raise starting next month.`,
+      steps: [
+        ["ok", "Tenant-scoped auth", "acme-corp verified", 9],
+        ["ok", "PII redaction", "1 entity masked", 10, "redact"],
+        ["ok", "Agent tool call", "request_compensation_change · JSON schema valid", 488],
+        ["ok", "Audit log", "event written", 6],
+        ["wait", "Human approval", "write action paused until a manager approves", null],
+      ],
+      who: "agent",
+      out: `Drafted the change for <span class="tok">[PERSON_1]</span>. It runs once a manager approves it.`
+    }
+  ];
+
+  const $ = id => document.getElementById(id);
+  const req = document.querySelector(".c-req");
+  let timers = [], current = 0;
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+
+  function run(i) {
+    timers.forEach(clearTimeout); timers = [];
+    current = i;
+    document.querySelectorAll(".c-tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.s == i));
+    const s = scenarios[i];
+    $("c-meta").textContent = s.meta;
+    $("c-prompt").innerHTML = s.prompt;
+    req.classList.remove("redacted");
+    $("c-who").textContent = s.who;
+    $("c-out").innerHTML = "";
+    $("c-steps").innerHTML = s.steps.map(([st, l, d, ms]) =>
+      `<li class="${st}"><span class="dot"></span><span class="lbl">${l}<span class="det">${d}</span></span><span class="ms">${ms == null ? "—" : ms + " ms"}</span></li>`).join("");
+    const lis = [...$("c-steps").children];
+    let total = 0;
+    $("c-total").textContent = "0 ms";
+
+    const step = 520, start = reduce ? 0 : 450;
+    s.steps.forEach((st, k) => {
+      const show = () => {
+        lis[k].classList.add("on");
+        if (st[4] === "redact") req.classList.add("redacted");
+        total += st[3] || 0;
+        $("c-total").textContent = total.toLocaleString() + " ms";
+      };
+      reduce ? show() : later(show, start + k * step);
+    });
+    const outAt = start + s.steps.length * step;
+    if (reduce) { $("c-out").innerHTML = s.out; return; }
+    later(() => typeOut(s.out), outAt);
+  }
+
+  // Types the response word by word, keeping inline token markup intact.
+  function typeOut(html) {
+    const parts = html.split(/(<span class="tok">.*?<\/span>|\s+)/).filter(Boolean);
+    const el = $("c-out"); let k = 0, acc = "";
+    const tick = () => {
+      acc += parts[k++];
+      el.innerHTML = acc + (k < parts.length ? '<span class="caret"></span>' : "");
+      if (k < parts.length) later(tick, 38);
+    };
+    tick();
+  }
+
+  document.querySelector(".c-tabs").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (b) run(+b.dataset.s);
+  });
+  $("c-replay").addEventListener("click", () => run(current));
+  run(0);
+})();
+
+/* ================= Career trace ================= */
+(() => {
+  const spans = [
+    { name: "MeridianLink", role: "Software Engineer", c: "var(--slate)", from: [2016, 9], to: [2017, 7], where: "C# · .NET · SQL Server",
+      points: ["Extended LoansPQ, MeridianLink's consumer loan origination system, with C#/.NET services and SQL Server stored procedures for credit-bureau pulls and loan decisioning at credit unions."] },
+    { name: "Inkling", role: "Software Engineer", c: "var(--teal)", from: [2018, 1], to: [2019, 12], where: "REST · React · PostgreSQL",
+      points: ["Built REST APIs and a React authoring UI for Inkling Learning Pathways, so enterprise trainers could assemble reusable content modules into role-based courses.",
+               "Wrote PostgreSQL aggregation jobs for Advanced Reporting & Analytics, giving frontline managers completion and quiz results by team."] },
+    { name: "Yelp", role: "Software Engineer", c: "var(--crimson)", from: [2019, 12], to: [2022, 5], where: "Python · Java · Kafka · gRPC · Kubernetes · MySQL · React",
+      points: ["Moved business-search indexing from Elasticsearch to Nrtsearch, with Python Kafka consumers streaming updates over gRPC to Java indexers on Kubernetes.",
+               "Ran shadow traffic comparing result overlap and p99 latency before each cutover, catching ranking gaps early and cutting search p99 by about 25%."],
+      children: [{ name: "COVID-19 health & safety attributes", from: [2020, 1], to: [2020, 12],
+        points: ["Delivered end to end in 2020: Python APIs, MySQL schema and React forms that let business owners update their hours and safety measures."] }] },
+    { name: "Workday", role: "Senior Software Engineer", c: "var(--cobalt)", from: [2022, 5], to: [2026, 11], where: "Java · Python · AWS · React · TypeScript",
+      points: ["Built Java microservices on AWS for the Workday AI Gateway, routing Extend and Illuminate requests to LLMs.",
+               "Designed permission-aware RAG for Illuminate agents and led the system design for agent function calling.",
+               "Created the Python LLM evaluation pipeline that gates releases in CI/CD."],
+      children: [
+        { name: "Workday Extend", from: [2022, 5], to: [2023, 12],
+          points: ["Java REST APIs and React/TypeScript developer-console screens on Canvas Kit; app deployment went from about 30 minutes to 10."] },
+        { name: "AI Gateway & Illuminate agents", from: [2023, 9], to: [2026, 11],
+          points: ["From launch in September 2023: tenant-scoped auth, PII-redaction guardrails, token quotas and LLM routing.",
+                   "Permission-aware RAG, agent function calling with human approval for writes, and the evaluation pipeline."] }] }
+  ];
+  const START = 2016, END = 2027;
+  const toX = ([y, m]) => ((y + (m - 1) / 12) - START) / (END - START) * 100;
+  const months = (a, b) => (b[0] - a[0]) * 12 + (b[1] - a[1]) + 1;
+  const fmt = n => { const y = Math.floor(n / 12), m = n % 12; return (y ? y + "y" : "") + (y && m ? " " : "") + (m ? m + "m" : ""); };
+  const mon = ([y, m]) => new Date(y, m - 1).toLocaleString("en-US", { month: "short" }) + " " + y;
+
+  const ticks = document.getElementById("ticks"), grid = [];
+  for (let y = START; y <= END; y++) {
+    const x = (y - START) / (END - START) * 100;
+    if (y > START && y < END && y % 2 === 0) ticks.insertAdjacentHTML("beforeend", `<span style="left:${x}%">${y}</span>`);
+    grid.push(`linear-gradient(to right, transparent calc(${x}% - .5px), #EEF1F5 calc(${x}% - .5px), #EEF1F5 calc(${x}% + .5px), transparent calc(${x}% + .5px))`);
+  }
+  document.getElementById("trace").style.setProperty("--gridlines", grid.join(","));
+
+  const rows = document.getElementById("rows");
+  let id = 0, total = 0;
+  const addRow = (s, color, child) => {
+    const did = "d" + (id++), left = toX(s.from), width = toX([s.to[0], s.to[1] + 1]) - left, n = months(s.from, s.to);
+    rows.insertAdjacentHTML("beforeend", `
+      <div class="t-row ${child ? "child" : ""}" role="button" tabindex="0" aria-expanded="false" aria-controls="${did}">
+        <div class="t-label">
+          <svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          ${child ? "" : `<span class="dot" style="background:${color}"></span>`}
+          <span class="stack"><span class="name">${s.name}</span>${child ? "" : `<span class="role">${s.role}</span>`}</span>
+        </div>
+        <div class="t-lane"><div class="t-span" style="left:${left}%;width:${width}%;background:${color}" title="${mon(s.from)} – ${mon(s.to)}"></div></div>
+        <div class="t-dur">${fmt(n)}</div>
+      </div>
+      <div class="t-detail" id="${did}" style="--c:${color}">
+        <p class="where">${mon(s.from)} – ${mon(s.to)}${s.where ? "  ·  " + s.where : ""}</p>
+        <ul>${s.points.map(p => `<li>${p}</li>`).join("")}</ul>
+      </div>`);
+    return n;
+  };
+  spans.forEach(s => { total += addRow(s, s.c, false); (s.children || []).forEach(ch => addRow(ch, s.c, true)); });
+  document.getElementById("total-dur").textContent = fmt(total);
+
+  rows.addEventListener("click", e => { const r = e.target.closest(".t-row"); if (r) r.setAttribute("aria-expanded", r.getAttribute("aria-expanded") !== "true"); });
+  rows.addEventListener("keydown", e => { const r = e.target.closest(".t-row"); if (r && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); r.click(); } });
+  rows.querySelectorAll(".t-row:not(.child)")[3].setAttribute("aria-expanded", "true");
+})();
+</script>
+</body>
+</html>
