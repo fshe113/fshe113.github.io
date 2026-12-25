@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,515 +7,370 @@
 <meta name="description" content="Frank She is a backend-focused full stack engineer who builds LLM gateways, permission-aware retrieval and search infrastructure. Previously at Workday and Yelp.">
 <meta property="og:title" content="Frank She — Senior Full Stack AI Engineer">
 <meta property="og:description" content="LLM gateways, permission-aware RAG and search infrastructure. Previously Workday, Yelp, Inkling, MeridianLink.">
-<meta name="theme-color" content="#0E1B3D">
+<meta name="theme-color" content="#0A1020">
+<script>
+  // Pick the theme before paint: saved choice, else the system setting.
+  (() => {
+    const t = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --night: #0E1B3D;
-    --night-2: #15265A;
-    --night-line: rgba(196, 210, 255, .14);
-    --paper: #F2F4F7;
-    --panel: #FFFFFF;
-    --ink: #1B2A41;
-    --ink-soft: #4A5A72;
-    --mist: #A9B7D6;
-    --rule: #D5DCE6;
-    --cobalt: #2B50E0;
-    --signal: #6F8CFF;
-    --teal: #0F8B8D;
-    --mint: #3FD2B0;
-    --crimson: #D23C4F;
-    --rose: #FF6B7D;
-    --amber: #F5B83D;
-    --slate: #6B7A90;
-    --sans: "Schibsted Grotesk", system-ui, sans-serif;
-    --mono: "JetBrains Mono", ui-monospace, monospace;
-    --wrap: 1200px;
+    --sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+    --mono: "Geist Mono", ui-monospace, monospace;
+    --wrap: 1180px;
+    /* the console is always a dark tool surface, in both themes */
+    --t-bg: #0F1A33; --t-line: rgba(160,178,220,.16); --t-text: #E8ECF5; --t-mute: #8E9BB8;
+  }
+  [data-theme="dark"] {
+    --bg: #0A1020; --bg-2: #0F172B; --line: rgba(160,178,220,.13); --line-2: rgba(160,178,220,.24);
+    --text: #E8ECF5; --muted: #98A3BC; --dim: #5F6B86;
+    --accent: #7C9CFF; --accent-ink: #0A1020; --mint: #3FD2B0; --rose: #FF7A8A; --amber: #F5B83D;
+    --glow: rgba(124,156,255,.09); --hover: rgba(160,178,220,.05);
+    color-scheme: dark;
+  }
+  [data-theme="light"] {
+    --bg: #F6F7FA; --bg-2: #FFFFFF; --line: rgba(15,23,42,.10); --line-2: rgba(15,23,42,.18);
+    --text: #0F172A; --muted: #4A5570; --dim: #8A93A8;
+    --accent: #2B50E0; --accent-ink: #FFFFFF; --mint: #0E8A78; --rose: #C42D44; --amber: #B7791F;
+    --glow: rgba(43,80,224,.06); --hover: rgba(15,23,42,.035);
+    color-scheme: light;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  body { margin: 0; background: var(--bg); color: var(--muted); font: 400 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; transition: background .3s, color .3s; }
   a { color: inherit; }
-  ::selection { background: var(--signal); color: #fff; }
-  /* fine film grain used on the dark sections */
-  .grain::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .09; mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { transition: none !important; animation: none !important; } }
 
-  /* ================= TOP BAR ================= */
-  .topbar { position: fixed; inset: 0 0 auto 0; z-index: 50; color: var(--paper); transition: background .25s, border-color .25s; border-bottom: 1px solid transparent; }
-  .topbar.solid { background: var(--night); border-bottom-color: var(--night-line); }
-  .topbar .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
-  .topbar .who { font-weight: 800; font-size: 16px; letter-spacing: -0.01em; text-decoration: none; }
-  .topbar nav { display: flex; gap: 28px; font-size: 15px; }
-  .topbar nav a { color: var(--mist); text-decoration: none; padding: 4px 0; border-bottom: 1.5px solid transparent; }
-  .topbar nav a:hover { color: var(--paper); }
-  .topbar nav a[aria-current="true"] { color: var(--paper); border-bottom-color: var(--signal); }
-  .topbar nav a.cta { color: var(--paper); border-bottom-color: var(--paper); }
-  .topbar :focus-visible { outline-color: #9DB3FF; }
-  :focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 4px; }
-  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 32px; }
+  /* soft light that follows the pointer */
+  .spot { position: fixed; inset: 0; pointer-events: none; z-index: 0; background: radial-gradient(640px circle at var(--x, 70%) var(--y, 20%), var(--glow), transparent 70%); }
 
-  /* ================= HERO ================= */
-  .hero {
-    background:
-      var(--night);
-    color: var(--paper);
-    position: relative;
-    overflow: hidden;
-    padding-bottom: 110px;
-    isolation: isolate;
-  }
-  /* the same year-grid the career trace uses, faint behind the hero */
-  .hero::before {
-    content: ""; position: absolute; inset: 0;
-    background-image: linear-gradient(to right, var(--night-line) 1px, transparent 1px);
-    background-size: calc(100% / 11) 100%;
-    mask-image: linear-gradient(to bottom, #000 30%, transparent 95%);
-    pointer-events: none;
-  }
-  .hero :focus-visible { outline-color: #9DB3FF; }
-  .hero > .wrap { position: relative; }
+  /* ================= LAYOUT ================= */
+  .layout { position: relative; z-index: 1; max-width: var(--wrap); margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 1fr 1.18fr; gap: 72px; }
+  .side { position: sticky; top: 0; height: 100vh; padding: 88px 0 56px; display: flex; flex-direction: column; }
+  .main { padding: 88px 0 72px; }
+  .side, .main, .item > div { min-width: 0; }
 
-  
-  
-  .status { display: flex; align-items: center; gap: 10px; color: var(--mist); margin: 0; padding-top: 120px; font-size: 15px; }
-  .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(63,210,176,.18); }
-  .bar nav { display: flex; gap: 26px; }
-  .bar nav a { text-decoration: none; color: var(--mist); }
-  .bar nav a:hover { color: var(--paper); }
+  /* ---------- sidebar ---------- */
+  .name { font-size: clamp(44px, 5.4vw, 60px); line-height: 1; font-weight: 700; letter-spacing: -0.045em; color: var(--text); margin: 0; }
+  .name a { text-decoration: none; }
+  .role { font-size: 19px; font-weight: 500; color: var(--text); margin: 14px 0 0; letter-spacing: -0.01em; }
+  .pitch { max-width: 34ch; margin: 14px 0 0; }
+  .status { display: inline-flex; align-items: center; gap: 9px; margin-top: 22px; font-size: 14px; color: var(--muted); }
+  .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px color-mix(in srgb, var(--mint) 22%, transparent); }
 
-  .hero-name {
-    font-size: clamp(76px, 15.5vw, 232px);
-    line-height: .8;
-    font-weight: 900;
-    letter-spacing: -0.06em;
-    margin: 28px 0 0 -0.05em;
-    white-space: nowrap;
-  }
-  .hero-name span { display: block; }
-  .hero-name span + span { color: transparent; -webkit-text-stroke: 2px var(--signal); }
+  .toc { list-style: none; margin: 56px 0 0; padding: 0; display: grid; gap: 4px; }
+  .toc a { display: inline-flex; align-items: center; gap: 16px; padding: 8px 0; text-decoration: none; font-size: 14px; font-weight: 500; color: var(--dim); transition: color .2s; }
+  .toc a::before { content: ""; width: 32px; height: 1px; background: currentColor; transition: width .25s ease; }
+  .toc a:hover, .toc a[aria-current="true"] { color: var(--text); }
+  .toc a:hover::before, .toc a[aria-current="true"]::before { width: 64px; }
 
-  .hero-grid { display: grid; grid-template-columns: 1fr 1.08fr; gap: 64px; align-items: start; margin-top: 56px; }
-  @media (min-width: 981px) { .hero-grid .console { margin-top: -210px; } }
-  .lede { font-size: clamp(22px, 2.3vw, 30px); line-height: 1.3; font-weight: 500; letter-spacing: -0.02em; max-width: 24ch; margin: 0 0 22px; }
-  .sub { color: var(--mist); max-width: 44ch; margin: 0 0 30px; font-size: 16.5px; }
-  .actions { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; }
-  .btn { display: inline-flex; align-items: center; padding: 12px 2px; font-weight: 600; font-size: 15px; text-decoration: underline; text-decoration-color: rgba(242,244,247,.4); text-underline-offset: 6px; }
-  .btn:hover { text-decoration-color: var(--paper); }
-  .btn.primary { background: var(--paper); color: var(--night); text-decoration: none; padding: 13px 22px; border-radius: 4px; margin-right: 14px; }
-  .btn.primary:hover { background: #fff; }
-  .facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 32px; margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--night-line); flex-wrap: wrap; }
-  .facts div { font-size: 14px; color: var(--mist); line-height: 1.35; }
-  .facts b { display: block; font-size: 30px; color: var(--paper); font-weight: 800; letter-spacing: -0.03em; }
+  .side-foot { margin-top: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .chip-btn { display: inline-flex; align-items: center; gap: 8px; font: 500 13.5px var(--sans); color: var(--muted); background: none; border: 1px solid var(--line-2); border-radius: 8px; padding: 7px 11px; cursor: pointer; text-decoration: none; transition: color .2s, border-color .2s; }
+  .chip-btn:hover { color: var(--text); border-color: var(--text); }
+  .chip-btn svg { width: 15px; height: 15px; }
+  kbd { font: 500 11.5px var(--mono); color: var(--muted); border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 5px; padding: 0 5px; }
 
-  /* ---- live gateway console ---- */
-  .console {
-    background: #13224C;
-    border: 1px solid rgba(196,210,255,.2);
-    border-radius: 8px;
-    box-shadow: 0 30px 60px -30px rgba(0,0,0,.55);
-    position: relative;
-    font-family: var(--mono);
-    font-size: 13px;
-    overflow: hidden;
-  }
-  .c-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--night-line); color: var(--mist); }
-  .c-head b { color: var(--paper); font-weight: 500; }
-  .c-tabs { display: flex; gap: 22px; padding: 0 18px; flex-wrap: wrap; border-bottom: 1px solid var(--night-line); }
-  .c-tabs button { font: 500 13.5px var(--sans); color: var(--mist); background: none; border: 0; border-bottom: 2px solid transparent; padding: 12px 0 10px; margin-bottom: -1px; cursor: pointer; }
-  .c-tabs button:hover { color: var(--paper); }
-  .c-tabs button[aria-pressed="true"] { color: var(--paper); border-bottom-color: var(--signal); }
-  .c-req { padding: 16px 18px 18px; border-bottom: 1px solid var(--night-line); }
-  .c-meta { color: var(--mist); font-size: 12px; margin-bottom: 8px; }
-  .c-prompt { font: 500 17px/1.45 var(--sans); color: var(--paper); margin: 0; min-height: 50px; }
-  .pii { border-radius: 4px; transition: background .35s, color .35s; }
-  .redacted .pii { background: rgba(255,107,125,.18); color: var(--rose); font-family: var(--mono); font-size: 14px; padding: 1px 5px; }
-  .pii .real { }
+  /* ---------- sections ---------- */
+  .sec { scroll-margin-top: 72px; margin-bottom: 120px; }
+  .sec-h { display: none; font-size: 13px; font-weight: 600; color: var(--text); margin: 0 0 22px; letter-spacing: .02em; }
+  .about p { margin: 0 0 18px; font-size: 16.5px; }
+  .about strong { color: var(--text); font-weight: 500; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 34px; padding-top: 26px; border-top: 1px solid var(--line); }
+  .facts b { display: block; font-size: 30px; font-weight: 600; letter-spacing: -0.04em; color: var(--text); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .facts span { font-size: 13.5px; line-height: 1.4; display: block; margin-top: 6px; }
+
+  .lead { margin: 0 0 18px; font-size: 15px; }
+
+  /* ---------- live console ---------- */
+  .console { background: var(--t-bg); color: var(--t-text); border: 1px solid var(--t-line); border-radius: 12px; overflow: hidden; font-family: var(--mono); font-size: 12.5px; box-shadow: 0 24px 60px -30px rgba(0,0,0,.6); }
+  .c-head { display: flex; justify-content: space-between; align-items: center; padding: 11px 16px; border-bottom: 1px solid var(--t-line); color: var(--t-mute); }
+  .c-head .dots { display: inline-flex; gap: 6px; margin-right: 12px; vertical-align: -1px; }
+  .c-head .dots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(160,178,220,.25); }
+  .c-head b { color: var(--t-text); font-weight: 500; }
+  .c-tabs { display: flex; gap: 20px; padding: 0 16px; border-bottom: 1px solid var(--t-line); overflow-x: auto; }
+  .c-tabs button { font: 500 13px var(--sans); color: var(--t-mute); background: none; border: 0; border-bottom: 2px solid transparent; padding: 11px 0 9px; margin-bottom: -1px; cursor: pointer; white-space: nowrap; }
+  .c-tabs button:hover { color: var(--t-text); }
+  .c-tabs button[aria-pressed="true"] { color: var(--t-text); border-bottom-color: #7C9CFF; }
+  .c-req { padding: 14px 16px; border-bottom: 1px solid var(--t-line); }
+  .c-meta { color: var(--t-mute); font-size: 11.5px; margin-bottom: 6px; }
+  .c-prompt { font: 500 15.5px/1.45 var(--sans); margin: 0; min-height: 46px; }
   .pii .mask { display: none; }
+  .redacted .pii { background: rgba(255,122,138,.16); color: #FF7A8A; font-family: var(--mono); font-size: 13px; padding: 1px 5px; border-radius: 4px; }
   .redacted .pii .real { display: none; }
   .redacted .pii .mask { display: inline; }
-
-  .c-steps { list-style: none; margin: 0; padding: 10px 0; }
-  .c-steps li {
-    display: grid; grid-template-columns: 18px 1fr auto; gap: 12px; align-items: start;
-    padding: 7px 18px; opacity: .28; transition: opacity .3s;
-  }
+  .c-steps { list-style: none; margin: 0; padding: 8px 0; }
+  .c-steps li { display: grid; grid-template-columns: 16px 1fr auto; gap: 10px; padding: 6px 16px; opacity: .25; transition: opacity .3s; }
   .c-steps li.on { opacity: 1; }
-  .c-steps .dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; border: 1.5px solid var(--mist); }
-  .c-steps li.on.ok .dot { background: var(--mint); border-color: var(--mint); }
-  .c-steps li.on.stop .dot { background: var(--rose); border-color: var(--rose); }
-  .c-steps li.on.wait .dot { background: var(--amber); border-color: var(--amber); }
-  .c-steps .lbl { color: var(--paper); font-family: var(--sans); font-weight: 600; font-size: 14.5px; line-height: 1.35; }
-  .c-steps .det { display: block; color: var(--mist); font-family: var(--mono); font-size: 12px; font-weight: 400; margin-top: 1px; }
-  .c-steps li.on.stop .det { color: var(--rose); }
-  .c-steps li.on.wait .det { color: var(--amber); }
-  .c-steps .ms { color: var(--mist); font-size: 12px; padding-top: 2px; }
-  .c-out { margin: 0 18px 18px; padding: 4px 0 4px 16px; border-left: 2px solid var(--signal); min-height: 64px; }
-  .c-out .who { color: var(--mist); font-size: 11.5px; display: block; margin-bottom: 4px; }
-  .c-out .txt { font: 500 15.5px/1.45 var(--sans); color: var(--paper); }
-  .c-out .txt .tok { color: var(--rose); font-family: var(--mono); font-size: 13.5px; }
-  .caret { display: inline-block; width: 8px; height: 1.05em; background: var(--signal); vertical-align: -2px; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+  .c-steps .dot { width: 9px; height: 9px; border-radius: 50%; margin-top: 5px; border: 1.5px solid var(--t-mute); }
+  .c-steps li.on.ok .dot { background: #3FD2B0; border-color: #3FD2B0; }
+  .c-steps li.on.stop .dot { background: #FF7A8A; border-color: #FF7A8A; }
+  .c-steps li.on.wait .dot { background: #F5B83D; border-color: #F5B83D; }
+  .c-steps .lbl { font: 600 13.5px/1.35 var(--sans); color: var(--t-text); }
+  .c-steps .det { display: block; font: 400 11.5px var(--mono); color: var(--t-mute); margin-top: 1px; }
+  .c-steps li.on.stop .det { color: #FF7A8A; }
+  .c-steps li.on.wait .det { color: #F5B83D; }
+  .c-steps .ms { color: var(--t-mute); font-size: 11.5px; }
+  .c-out { margin: 4px 16px 14px; padding: 2px 0 2px 14px; border-left: 2px solid #7C9CFF; min-height: 58px; }
+  .c-out .who { color: var(--t-mute); font-size: 11px; display: block; margin-bottom: 2px; }
+  .c-out .txt { font: 500 14.5px/1.45 var(--sans); }
+  .c-out .tok { color: #FF7A8A; font-family: var(--mono); font-size: 12.5px; }
+  .caret { display: inline-block; width: 7px; height: 1em; background: #7C9CFF; vertical-align: -2px; margin-left: 2px; animation: blink 1s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
-  .c-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 0 18px 16px; color: var(--mist); font-family: var(--sans); font-size: 12.5px; }
-  .c-foot button { font: 600 13px var(--sans); color: var(--paper); background: none; border: 0; cursor: pointer; padding: 4px 0; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(242,244,247,.4); }
+  .c-foot { display: flex; justify-content: space-between; gap: 12px; padding: 10px 16px; border-top: 1px solid var(--t-line); color: var(--t-mute); font: 400 12px var(--sans); }
+  .c-foot button { font: 600 12.5px var(--sans); color: var(--t-text); background: none; border: 0; padding: 0; cursor: pointer; }
+  .console :focus-visible { outline-color: #9DB3FF; }
 
-  /* ================= SECTIONS ================= */
-  .section { padding: 120px 0 0; }
-  .section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 36px; }
-  .section-head h2 { font-size: clamp(36px, 5vw, 64px); font-weight: 900; letter-spacing: -0.045em; line-height: .98; margin: 0; }
-  .section-head p { margin: 0; color: var(--ink-soft); max-width: 46ch; font-size: 16.5px; justify-self: end; }
+  /* ---------- lists: experience and work ---------- */
+  .list { list-style: none; margin: 0; padding: 0; }
+  .item { position: relative; display: grid; grid-template-columns: 132px 1fr; gap: 24px; padding: 20px 22px; margin: 0 -22px; border-radius: 10px; transition: background .2s, opacity .25s; }
+  @media (hover: hover) {
+    .list:hover .item { opacity: .48; }
+    .list:hover .item:hover { opacity: 1; background: var(--hover); }
+  }
+  .when { font: 500 12px var(--mono); color: var(--dim); padding-top: 4px; }
+  .span-bar { display: block; position: relative; height: 3px; margin-top: 10px; background: var(--line); border-radius: 2px; }
+  .span-bar i { position: absolute; top: 0; bottom: 0; border-radius: 2px; background: var(--accent); }
+  .item h3 { margin: 0; font-size: 16px; font-weight: 600; color: var(--text); letter-spacing: -0.01em; line-height: 1.4; }
+  .item h3 .co { color: var(--muted); font-weight: 500; }
+  .item p { margin: 8px 0 0; font-size: 15px; }
+  .item ul.pts { margin: 10px 0 0; padding: 0; list-style: none; font-size: 15px; }
+  .item ul.pts li { position: relative; padding-left: 16px; margin-bottom: 6px; }
+  .item ul.pts li::before { content: ""; position: absolute; left: 0; top: .72em; width: 6px; height: 1px; background: var(--accent); }
+  .stack { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 12px 0 0; padding: 0; list-style: none; font: 500 12px var(--mono); color: var(--accent); }
 
-  /* ---------- trace ---------- */
-  .trace { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; font-family: var(--mono); font-size: 13px; }
-  .trace-top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 14px 22px; border-bottom: 1px solid var(--rule); color: var(--ink-soft); background: #F8F9FB; }
-  .trace-top b { color: var(--ink); font-weight: 500; }
-  .t-row, .t-axis { display: grid; grid-template-columns: 300px 1fr 90px; align-items: center; }
-  .t-axis { border-bottom: 1px solid var(--rule); color: var(--slate); font-size: 11.5px; height: 36px; }
-  .t-axis .ticks { position: relative; height: 100%; }
-  .t-axis .ticks span { position: absolute; top: 50%; transform: translate(-50%, -50%); }
-  .t-axis > div:first-child { padding-left: 22px; }
-  .t-axis > div:last-child { text-align: right; padding-right: 22px; }
-  .t-row { border-bottom: 1px solid #EEF1F5; min-height: 54px; cursor: pointer; }
-  .t-row:hover { background: #F6F8FB; }
-  .t-label { display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 22px; min-width: 0; }
-  .t-label .chev { width: 14px; flex: none; color: var(--slate); transition: transform .2s; }
-  .t-row[aria-expanded="true"] .chev { transform: rotate(90deg); }
-  .t-label .dot { width: 10px; height: 10px; border-radius: 3px; flex: none; }
-  .t-label .stack { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
-  .t-label .name { font-family: var(--sans); font-weight: 800; font-size: 16px; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .t-label .role { color: var(--ink-soft); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .t-row.child { min-height: 42px; }
-  .t-row.child .t-label { padding-left: 48px; }
-  .t-row.child .name { font-weight: 500; font-size: 14px; }
-  .t-lane { position: relative; height: 54px; background-image: var(--gridlines); }
-  .t-row.child .t-lane { height: 42px; }
-  .t-span { position: absolute; top: 50%; height: 20px; transform: translateY(-50%); border-radius: 5px; }
-  .t-row.child .t-span { height: 10px; opacity: .5; }
-  .t-dur { text-align: right; padding-right: 22px; color: var(--ink-soft); }
-  .t-detail { display: none; padding: 6px 22px 26px 48px; font-family: var(--sans); font-size: 15.5px; border-bottom: 1px solid #EEF1F5; }
-  .t-row[aria-expanded="true"] + .t-detail { display: block; }
-  .t-detail ul { margin: 0; padding: 0; list-style: none; max-width: 78ch; }
-  .t-detail li { position: relative; padding-left: 20px; margin: 0 0 8px; }
-  .t-detail li::before { content: ""; position: absolute; left: 2px; top: .66em; width: 9px; height: 2px; background: var(--c, var(--ink)); }
-  .t-detail .where { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); margin: 0 0 12px; }
+  .metric { font-size: 30px; font-weight: 600; letter-spacing: -0.045em; line-height: 1; color: var(--text); font-variant-numeric: tabular-nums; }
+  .metric small { display: block; font: 500 11.5px var(--mono); letter-spacing: 0; color: var(--dim); margin-top: 8px; }
+  .glyph { width: 34px; height: 34px; color: var(--accent); }
 
-  /* ---------- work ---------- */
-  .cases { border-top: 3px solid var(--ink); }
-  .case { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; padding: 56px 0; border-bottom: 1px solid var(--rule); }
-  .case .org { font-size: 14px; color: var(--ink-soft); margin-bottom: 10px; }
-  .case h3 { margin: 0; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.08; letter-spacing: -0.035em; font-weight: 800; max-width: 16ch; }
-  .case .num { display: block; font-size: clamp(88px, 10vw, 150px); line-height: .8; font-weight: 900; letter-spacing: -0.065em; color: transparent; -webkit-text-stroke: 2px var(--cobalt); margin: 0 0 22px -0.04em; }
-  .case p { margin: 0 0 24px; max-width: 60ch; }
-  .case .built { font-size: 14px; color: var(--ink-soft); margin: 22px 0 0; }
+  /* inline evidence */
+  .docs { list-style: none; margin: 14px 0 0; padding: 0; font: 400 12.5px var(--mono); }
+  .docs li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid var(--line); }
+  .docs .ok { color: var(--mint); }
+  .docs .no { color: var(--rose); }
+  .docs li.blocked b { color: var(--dim); text-decoration: line-through; }
+  .docs b { font-weight: 400; color: var(--text); }
+  .cap { font-size: 12.5px; color: var(--dim); margin: 6px 0 0; }
+  .bars { display: grid; gap: 7px; margin-top: 14px; font: 400 12px var(--mono); max-width: 360px; }
+  .bars div { display: grid; grid-template-columns: 56px 1fr; gap: 10px; align-items: center; }
+  .bars i { display: block; height: 6px; border-radius: 3px; background: var(--line-2); }
+  .bars i.now { background: var(--accent); }
+  .call { margin: 14px 0 0; font: 400 12.5px/1.7 var(--mono); color: var(--text); border-left: 2px solid var(--accent); padding-left: 14px; overflow-x: auto; }
+  .call .k { color: var(--accent); }
+  .call .s { color: var(--mint); }
+  .hold { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--amber); }
+  .hold::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 
-  /* RAG: retrieval results, filtered by the asker's security groups */
-  .rag-q { font-size: 15px; margin: 0 0 4px; }
-  .rag-q b { font-weight: 600; }
-  .rag-a { font-size: 14px; color: var(--ink-soft); margin: 0 0 14px; }
-  .docs { list-style: none; margin: 0; padding: 0; font-family: var(--mono); font-size: 13px; border-top: 1px solid var(--ink); }
-  .docs li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
-  .docs .ok { color: var(--teal); }
-  .docs .no { color: var(--crimson); }
-  .docs li.blocked b { font-weight: 400; color: var(--slate); text-decoration: line-through; text-decoration-color: var(--crimson); }
-  .docs li b { font-weight: 500; }
-  .cap { font-size: 13px; color: var(--ink-soft); margin: 10px 0 0; }
-
-  /* before/after bars */
-  .bars { display: grid; gap: 10px; font-size: 13px; color: var(--ink-soft); max-width: 440px; }
-  .bars div { display: grid; grid-template-columns: 60px 1fr; gap: 12px; align-items: center; }
-  .bars i { display: block; height: 10px; background: #CBD4E1; }
-  .bars i.now { background: var(--cobalt); }
-
-  /* eval gate, as a written sequence */
-  .gate { list-style: none; margin: 0; padding: 0; font-size: 15px; border-top: 1px solid var(--ink); max-width: 440px; }
-  .gate li { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--rule); }
-  .gate li span { color: var(--ink-soft); font-size: 14px; }
-  .gate li.stop { color: var(--crimson); font-weight: 600; border-bottom: 0; }
-
-  /* tool call */
-  .call { margin: 0; font-family: var(--mono); font-size: 13px; line-height: 1.7; border-left: 2px solid var(--cobalt); padding: 2px 0 2px 16px; overflow-x: auto; color: var(--ink); background: none; }
-  .call .k { color: var(--cobalt); }
-  .call .s { color: var(--teal); }
-  .hold { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: #8A5A00; margin-top: 14px; }
-  .hold::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--amber); }
+  .more { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; font-weight: 600; color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line-2); padding-bottom: 2px; }
+  .more:hover { border-color: var(--text); }
 
   /* ---------- skills ---------- */
-  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 3px solid var(--ink); }
-  .skills > div { padding: 26px 28px 30px 0; border-bottom: 1px solid var(--rule); }
-  .skills h3 { font-size: 18px; margin: 0 0 10px; letter-spacing: -0.01em; }
-  .skills ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; color: var(--ink-soft); font-size: 15.5px; }
-  
+  .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 40px; }
+  .skills h3 { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--text); }
+  .skills p { margin: 0; font-size: 15px; }
 
   /* ---------- contact ---------- */
-  .contact { margin-top: 140px; isolation: isolate; background: var(--night); color: var(--paper); padding: 110px 0 44px; position: relative; overflow: hidden; }
-  .contact h2 { font-size: clamp(42px, 5.4vw, 80px); white-space: nowrap; font-weight: 900; letter-spacing: -0.06em; line-height: .88; margin: 0 0 40px; }
-  .contact h2 span { display: block; color: transparent; -webkit-text-stroke: 2px var(--signal); }
-  .contact-grid { display: grid; grid-template-columns: 1fr minmax(0, 520px); gap: 64px; align-items: start; }
-  .contact-lede { color: var(--mist); font-size: 18px; max-width: 40ch; margin: 0 0 36px; }
-  .reach { margin: 0; display: grid; gap: 0; max-width: 420px; }
-  .reach > div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--night-line); }
-  .reach dt { color: var(--mist); font-size: 14px; padding-top: 3px; }
-  .reach dd { margin: 0; font-size: 19px; font-weight: 600; }
-  .reach a { text-decoration-color: rgba(242,244,247,.35); text-underline-offset: 6px; }
-  .reach a:hover { text-decoration-color: var(--paper); }
-
-  .cform { display: grid; gap: 26px; padding-top: 8px; }
-  .cform .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
-  .cform label { display: grid; gap: 4px; font-size: 14px; font-weight: 500; color: var(--mist); }
-  .cform .opt { color: var(--mist); font-weight: 400; }
-  .cform input, .cform textarea {
-    font: 400 16px/1.45 var(--sans); color: var(--paper);
-    background: transparent; border: 0; border-bottom: 1.5px solid rgba(196,210,255,.35); border-radius: 0; padding: 8px 0 10px; width: 100%; font-size: 18px;
-  }
-  .cform textarea { resize: vertical; min-height: 110px; }
-  .cform input::placeholder, .cform textarea::placeholder { color: #7F8FB3; }
-  .cform input:focus, .cform textarea:focus { outline: none; border-bottom-color: var(--paper); }
-  .cform [aria-invalid="true"] { border-color: var(--rose); }
+  .contact h2 { font-size: clamp(34px, 4vw, 46px); line-height: 1.05; font-weight: 700; letter-spacing: -0.04em; color: var(--text); margin: 0 0 14px; }
+  .contact .lead { font-size: 16px; max-width: 52ch; margin-bottom: 30px; }
+  .cform { display: grid; gap: 22px; }
+  .cform .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .cform label { display: grid; gap: 2px; font-size: 13px; font-weight: 500; color: var(--muted); }
+  .cform .opt { color: var(--dim); font-weight: 400; }
+  .cform input, .cform textarea { font: 400 17px/1.5 var(--sans); color: var(--text); background: transparent; border: 0; border-bottom: 1px solid var(--line-2); border-radius: 0; padding: 8px 0 10px; width: 100%; transition: border-color .2s; }
+  .cform textarea { resize: vertical; min-height: 96px; }
+  .cform input::placeholder, .cform textarea::placeholder { color: var(--dim); }
+  .cform input:focus, .cform textarea:focus { outline: none; border-bottom-color: var(--accent); }
+  .cform [aria-invalid="true"] { border-bottom-color: var(--rose); }
   .cform .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-  .cform-foot { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-  .send { font: 600 15px var(--sans); background: var(--paper); color: var(--night); border: 0; border-radius: 4px; padding: 13px 24px; cursor: pointer; }
-  .send:hover { background: #fff; }
-  .send[disabled] { opacity: .6; cursor: progress; }
-  .cform-status { margin: 0; font-size: 14px; color: var(--mist); }
+  .cform-foot { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .send { font: 600 15px var(--sans); background: var(--text); color: var(--bg); border: 0; border-radius: 8px; padding: 12px 20px; cursor: pointer; transition: transform .15s; }
+  .send:hover { transform: translateY(-1px); }
+  .send[disabled] { opacity: .6; cursor: progress; transform: none; }
+  .cform-status { margin: 0; font-size: 14px; }
   .cform-status.ok { color: var(--mint); }
   .cform-status.err { color: var(--rose); }
-  .contact .fine { margin-top: 96px; padding-top: 22px; border-top: 1px solid var(--night-line); display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; color: var(--mist); font-size: 14px; }
-  .contact :focus-visible { outline-color: #9DB3FF; }
+  .reach { display: flex; gap: 10px 26px; flex-wrap: wrap; margin-top: 36px; font-size: 14.5px; }
+  .reach a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line-2); }
+  .reach a:hover { border-color: var(--text); }
+  .foot { margin-top: 80px; font-size: 13px; color: var(--dim); max-width: 52ch; }
 
-  @media (prefers-reduced-motion: reduce) { .caret { animation: none; } * { transition: none !important; } }
+  /* ---------- command palette ---------- */
+  .cmdk { border: 0; padding: 0; background: transparent; max-width: 560px; width: calc(100% - 32px); margin: 14vh auto auto; }
+  .cmdk::backdrop { background: rgba(4,8,18,.55); backdrop-filter: blur(3px); }
+  .cmdk-box { background: var(--bg-2); color: var(--text); border: 1px solid var(--line-2); border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px -20px rgba(0,0,0,.6); }
+  .cmdk input { width: 100%; font: 400 16px var(--sans); color: var(--text); background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 16px 18px; outline: none; }
+  .cmdk ul { list-style: none; margin: 0; padding: 6px; max-height: 340px; overflow-y: auto; }
+  .cmdk li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; cursor: pointer; font-size: 14.5px; color: var(--muted); }
+  .cmdk li .g { font: 400 11.5px var(--mono); color: var(--dim); }
+  .cmdk li[aria-selected="true"] { background: var(--hover); color: var(--text); }
+  .cmdk .empty { padding: 18px; font-size: 14px; color: var(--dim); cursor: default; }
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0; z-index: 80; background: var(--text); color: var(--bg); font-size: 14px; font-weight: 500; padding: 10px 16px; border-radius: 8px; transition: opacity .2s, transform .2s; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
   /* ---------- responsive ---------- */
-  @media (max-width: 980px) {
-    .hero-grid, .section-head { grid-template-columns: 1fr; gap: 36px; }
-    .contact-grid { grid-template-columns: 1fr; gap: 48px; }
-    .section-head p { justify-self: start; }
-    .case { grid-template-columns: 1fr; gap: 24px; padding: 44px 0; }
-    .skills { grid-template-columns: 1fr 1fr; }
-    .t-row, .t-axis { grid-template-columns: 210px 1fr 72px; }
+  @media (max-width: 1023px) {
+    .layout { grid-template-columns: 1fr; gap: 0; padding: 0 24px; }
+    .side { position: static; height: auto; padding: 64px 0 24px; }
+    .toc { display: none; }
+    .side-foot { margin-top: 28px; }
+    .main { padding-top: 40px; }
+    .sec-h { display: block; }
+    .sec { margin-bottom: 88px; }
   }
-  @media (max-width: 620px) {
-    body { font-size: 16px; }
-    .wrap { padding: 0 18px; }
-    .status { padding-top: 96px; font-size: 14px; }
-    .hero-name { margin-top: 28px; }
-    .hero-name span + span { -webkit-text-stroke-width: 1.5px; }
-    .topbar nav a:not(.cta) { display: none; }
-    .skills { grid-template-columns: 1fr; }
-    .cform .row2 { grid-template-columns: 1fr; }
-    .contact h2 { letter-spacing: -0.045em; }
-    .contact h2 span { -webkit-text-stroke-width: 1.5px; }
-    .t-row, .t-axis { grid-template-columns: 1fr 64px; }
-    .t-axis .ticks, .t-axis > div:first-child { display: none; }
-    .t-axis { grid-template-columns: 1fr; }
-    .t-lane { grid-column: 1 / -1; grid-row: 2; height: 24px !important; margin: -6px 22px 12px; }
-    .t-row.child .t-lane { margin-left: 48px; }
-    .t-detail { padding-left: 22px; }
+  @media (max-width: 560px) {
+    .layout { padding: 0 18px; }
+    .item { grid-template-columns: 1fr; gap: 8px; margin: 0; padding: 18px 0; border-radius: 0; }
+    .facts { grid-template-columns: 1fr 1fr; }
+    .skills, .cform .row2 { grid-template-columns: 1fr; }
     .c-steps .ms { display: none; }
-    .c-steps li { grid-template-columns: 18px 1fr; }
+    .c-steps li { grid-template-columns: 16px 1fr; }
   }
 </style>
 </head>
 <body>
+<div class="spot" aria-hidden="true"></div>
 
-<header class="topbar" id="topbar">
-  <div class="wrap">
-    <a class="who" href="#top">Frank She</a>
+<div class="layout">
+  <!-- ============ Sticky intro ============ -->
+  <header class="side">
+    <h1 class="name"><a href="#top" id="top">Frank She</a></h1>
+    <p class="role">Senior Full Stack AI Engineer</p>
+    <p class="pitch">I build the backend that enterprise AI runs on: LLM gateways, permission-aware retrieval and search that holds up under real traffic.</p>
+    <span class="status"><i></i>Open to senior AI engineering roles</span>
+
     <nav aria-label="Sections">
-      <a href="#career">Career</a>
-      <a href="#work">Work</a>
-      <a href="#skills">Skills</a>
-      <a class="cta" href="#contact">Contact</a>
+      <ul class="toc">
+        <li><a href="#about">About</a></li>
+        <li><a href="#demo">Live demo</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#work">Selected work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
     </nav>
-  </div>
-</header>
 
-<header class="hero grain" id="top">
-  <div class="wrap">
-    <p class="status"><i></i>Open to senior AI engineering roles</p>
+    <div class="side-foot">
+      <button class="chip-btn" type="button" id="open-cmdk" aria-haspopup="dialog">Quick actions <kbd id="kbd-hint">⌘K</kbd></button>
+      <a class="chip-btn" href="resume.pdf" download>Résumé</a>
+      <button class="chip-btn" type="button" id="theme" aria-label="Switch color theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <span id="theme-label">Light</span>
+      </button>
+    </div>
+  </header>
 
-    <h1 class="hero-name" aria-label="Frank She"><span>Frank</span><span>She</span></h1>
-
-    <div class="hero-grid">
-      <div>
-        <p class="lede">I build the backend that enterprise AI runs on.</p>
-        <p class="sub">Senior full stack AI engineer, backend-focused, in Java, Python and TypeScript. At Workday I built the AI Gateway and the retrieval, tool-calling and evaluation behind Illuminate agents. Before that, Yelp search.</p>
-        <div class="actions">
-          <a class="btn primary" href="#contact">Get in touch</a>
-          <a class="btn" href="tel:+15598072280">Call (559) 807-2280</a>
-          <a class="btn" href="resume.pdf" download>Download résumé</a>
-        </div>
-        <div class="facts">
-          <div><b>~25%</b>faster search p99 at Yelp</div>
-          <div><b>30→10</b>minutes per Extend deploy</div>
-          <div><b>~500</b>prompts gating each release</div>
-        </div>
+  <!-- ============ Scrolling content ============ -->
+  <main class="main">
+    <section class="sec about" id="about" aria-labelledby="about-h">
+      <h2 class="sec-h" id="about-h">About</h2>
+      <p>I'm a backend-focused engineer with ten years of building distributed systems at <strong>Workday</strong>, <strong>Yelp</strong>, <strong>Inkling</strong> and <strong>MeridianLink</strong>, mostly in Java, Python and TypeScript.</p>
+      <p>At Workday I built the services behind the <strong>AI Gateway</strong> and <strong>Illuminate agents</strong>: routing requests to LLMs, retrieval that respects each user's permissions, agents that call real APIs with a human in the loop, and the evaluation pipeline that decides whether a release ships.</p>
+      <p>Before that I moved Yelp's business search onto Nrtsearch and shipped React product features. I like work where correctness, privacy and latency all matter at once.</p>
+      <div class="facts">
+        <div><b>−25%</b><span>search p99 at Yelp</span></div>
+        <div><b>30→10</b><span>minutes per Extend deploy</span></div>
+        <div><b>~500</b><span>prompts gating each release</span></div>
       </div>
+    </section>
 
-      <!-- Live gateway console: the signature moment -->
-      <section class="console" aria-labelledby="console-h">
-        <div class="c-head"><span id="console-h">AI Gateway · <b>request path</b></span><span id="c-total">0 ms</span></div>
+    <section class="sec" id="demo" aria-labelledby="demo-h">
+      <h2 class="sec-h" id="demo-h">Live demo</h2>
+      <p class="lead">Pick a request and watch it move through the kind of gateway I built. Example data.</p>
+      <div class="console">
+        <div class="c-head"><span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>ai-gateway · <b>request path</b></span><span id="c-total">0 ms</span></div>
         <div class="c-tabs" role="group" aria-label="Choose a request">
           <button type="button" data-s="0" aria-pressed="true">Ask about leave</button>
           <button type="button" data-s="1" aria-pressed="false">Ask for a salary</button>
           <button type="button" data-s="2" aria-pressed="false">Request a raise</button>
         </div>
-        <div class="c-req">
-          <div class="c-meta" id="c-meta"></div>
-          <p class="c-prompt" id="c-prompt"></p>
-        </div>
+        <div class="c-req"><div class="c-meta" id="c-meta"></div><p class="c-prompt" id="c-prompt"></p></div>
         <ol class="c-steps" id="c-steps" aria-live="polite"></ol>
         <div class="c-out"><span class="who" id="c-who">response</span><span class="txt" id="c-out"></span></div>
-        <div class="c-foot"><span>How the systems I built handle a request. Example data.</span><button type="button" id="c-replay">Replay</button></div>
-      </section>
-    </div>
-  </div>
-</header>
-
-<main class="wrap">
-  <section class="section" id="career" aria-labelledby="career-h">
-    <div class="section-head">
-      <h2 id="career-h">Ten years,<br>as a trace</h2>
-      <p>Each company is a span. Nested spans are projects with known dates. Select a row to see what happened inside it.</p>
-    </div>
-    <div class="trace" id="trace">
-      <div class="trace-top"><span>trace <b>frank.she/career</b></span><span>4 services · <b id="total-dur"></b> on the job</span></div>
-      <div class="t-axis" aria-hidden="true"><div>span</div><div class="ticks" id="ticks"></div><div>duration</div></div>
-      <div id="rows"></div>
-    </div>
-  </section>
-
-  <section class="section" id="work" aria-labelledby="work-h">
-    <div class="section-head">
-      <h2 id="work-h">Selected<br>work</h2>
-      <p>Systems I designed or led, and what changed because of them.</p>
-    </div>
-    <div class="cases">
-      <article class="case">
-        <div>
-          <div class="org">Workday, Illuminate agents</div>
-          <h3>Permission-aware RAG over enterprise HR data</h3>
-        </div>
-        <div>
-          <p>Indexed Workday business objects for vector search, then enforced each user's security groups at query time, so an agent only retrieves what the person asking is allowed to see.</p>
-          <p class="rag-q"><b>Query:</b> "How much leave does M. Lopez have, and what's her salary?"</p>
-          <p class="rag-a">Asked by an HR partner in the HR and Absence groups, without Compensation.</p>
-          <ul class="docs" aria-label="Example retrieval results">
-            <li><b>Leave policy, US</b><span class="ok">returned</span></li>
-            <li><b>Absence record, M. Lopez</b><span class="ok">returned</span></li>
-            <li class="blocked"><b>Compensation band, L5</b><span class="no">filtered</span></li>
-            <li class="blocked"><b>Salary history, M. Lopez</b><span class="no">filtered</span></li>
-          </ul>
-          <p class="cap">Example data. Four documents match; two reach the model.</p>
-          <p class="built">Built with Java, embeddings and vector search.</p>
-        </div>
-      </article>
-
-      <article class="case">
-        <div>
-          <span class="num">−25%</span>
-          <div class="org">Yelp, Nrtsearch migration</div>
-          <h3>Search p99 latency after moving indexing to Nrtsearch</h3>
-        </div>
-        <div>
-          <p>Moved business-search indexing from Elasticsearch to Nrtsearch, Yelp's Lucene-based engine. Python Kafka consumers stream updates over gRPC to Java indexers on Kubernetes, and shadow traffic before each cutover caught ranking gaps early.</p>
-          <div class="bars" aria-label="Search p99, before and after">
-            <div><span>Before</span><i style="width:100%"></i></div>
-            <div><span>After</span><i class="now" style="width:75%"></i></div>
-          </div>
-          <p class="built">Built with Python, Java, Kafka, gRPC and Lucene.</p>
-        </div>
-      </article>
-
-      <article class="case">
-        <div>
-          <span class="num">~500</span>
-          <div class="org">Workday, LLM evaluation</div>
-          <h3>Labeled prompts that gate every release</h3>
-        </div>
-        <div>
-          <p>A Dockerized Python pipeline in CI/CD scores each build on the same labeled prompts and stops the release when quality slips.</p>
-          <ol class="gate" aria-label="Checks on each build">
-            <li>Groundedness <span>scored</span></li>
-            <li>Refusal accuracy <span>scored</span></li>
-            <li>Latency <span>scored</span></li>
-            <li class="stop">Any regression blocks the release</li>
-          </ol>
-          <p class="built">Built with Python, Docker and CI/CD.</p>
-        </div>
-      </article>
-
-      <article class="case">
-        <div>
-          <div class="org">Workday Agent Gateway, system design lead</div>
-          <h3>Agents that call real APIs, safely</h3>
-        </div>
-        <div>
-          <p>Designed how agents call Workday REST APIs: JSON-schema validation on every tool call, audit logging, and human approval before any write.</p>
-<pre class="call" aria-label="Example tool call"><span class="k">"tool"</span>: <span class="s">"request_compensation_change"</span>,
-<span class="k">"schema"</span>: <span class="s">"valid"</span>,
-<span class="k">"audit"</span>: <span class="s">"logged"</span>,
-<span class="k">"write"</span>: <span class="s">true</span></pre>
-          <div class="hold">Paused until a manager approves</div>
-        </div>
-      </article>
-
-      <article class="case">
-        <div>
-          <span class="num">30→10</span>
-          <div class="org">Workday Extend, 2022–23</div>
-          <h3>Minutes to deploy an Extend app</h3>
-        </div>
-        <div>
-          <p>Shipped Java REST APIs and React/TypeScript developer-console screens on Canvas Kit that cut app deployment time by two thirds.</p>
-          <div class="bars" aria-label="Deploy time, before and after">
-            <div><span>30 min</span><i style="width:100%"></i></div>
-            <div><span>10 min</span><i class="now" style="width:33.3%"></i></div>
-          </div>
-          <p class="built">Built with Java, React, TypeScript and Canvas Kit.</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="section" id="skills" aria-labelledby="skills-h">
-    <div class="section-head"><h2 id="skills-h">Tools I<br>work with</h2><p>Strongest in Java and Python on the backend, with React and TypeScript when the feature needs a screen.</p></div>
-    <div class="skills">
-      <div><h3>AI and LLMs</h3><ul><li>LLM integration</li><li>RAG</li><li>Embeddings</li><li>Vector search</li><li>Function calling</li><li>AI agents</li><li>Evaluation</li><li>Guardrails</li><li>Prompt engineering</li></ul></div>
-      <div><h3>Languages</h3><ul><li>Java</li><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>SQL</li><li>C#</li></ul></div>
-      <div><h3>Backend</h3><ul><li>REST API design</li><li>gRPC</li><li>Microservices</li><li>Distributed systems</li><li>Event-driven</li><li>Kafka</li><li>.NET</li></ul></div>
-      <div><h3>Data and search</h3><ul><li>PostgreSQL</li><li>MySQL</li><li>SQL Server</li><li>Lucene</li><li>Elasticsearch</li></ul></div>
-      <div><h3>Cloud and DevOps</h3><ul><li>AWS</li><li>Docker</li><li>Kubernetes</li><li>CI/CD</li></ul></div>
-      <div><h3>Frontend</h3><ul><li>React</li><li>TypeScript</li><li>Workday Canvas Kit</li></ul></div>
-    </div>
-  </section>
-</main>
-
-<footer class="contact grain" id="contact">
-  <div class="wrap">
-    <div class="contact-grid">
-      <div>
-        <h2>From demo<span>to production.</span></h2>
-        <p class="contact-lede">Have an AI feature stuck between prototype and production, or a backend or AI platform role to fill? Send a note and I'll reply within two business days.</p>
-        <dl class="reach">
-          <div>
-            <dt>Phone</dt>
-            <dd><a href="tel:+15598072280">(559) 807-2280</a></dd>
-          </div>
-          <div>
-            <dt>Based in</dt>
-            <dd>Hercules, CA · Pacific time</dd>
-          </div>
-          <div>
-            <dt>Résumé</dt>
-            <dd><a href="resume.pdf" download>Download PDF</a></dd>
-          </div>
-        </dl>
+        <div class="c-foot"><span>Auth, redaction, quotas, retrieval, routing.</span><button type="button" id="c-replay">Replay</button></div>
       </div>
+    </section>
 
+    <section class="sec" id="experience" aria-labelledby="xp-h">
+      <h2 class="sec-h" id="xp-h">Experience</h2>
+      <ol class="list" id="xp-list"></ol>
+      <a class="more" href="resume.pdf" download>Download full résumé (PDF)</a>
+    </section>
+
+    <section class="sec work" id="work" aria-labelledby="work-h">
+      <h2 class="sec-h" id="work-h">Selected work</h2>
+      <ul class="list">
+        <li class="item">
+          <svg class="glyph" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M17 4l10 4v8c0 7-4.5 11.5-10 14-5.5-2.5-10-7-10-14V8z"/><path d="M12.5 17l3 3 6-6.5"/></svg>
+          <div>
+            <h3>Permission-aware RAG <span class="co">· Workday</span></h3>
+            <p>Indexed Workday business objects for vector search, then enforced each user's security groups at query time, so an agent only retrieves what the person asking may see.</p>
+            <ul class="docs" aria-label="Example retrieval for an HR partner without the Compensation group">
+              <li><b>Leave policy, US</b><span class="ok">returned</span></li>
+              <li><b>Absence record, M. Lopez</b><span class="ok">returned</span></li>
+              <li class="blocked"><b>Compensation band, L5</b><span class="no">filtered</span></li>
+              <li class="blocked"><b>Salary history, M. Lopez</b><span class="no">filtered</span></li>
+            </ul>
+            <p class="cap">Example: an HR partner without the Compensation group.</p>
+            <ul class="stack"><li>Java</li><li>Embeddings</li><li>Vector search</li></ul>
+          </div>
+        </li>
+        <li class="item">
+          <div class="metric">−25%<small>search p99</small></div>
+          <div>
+            <h3>Search indexing on Nrtsearch <span class="co">· Yelp</span></h3>
+            <p>Moved business-search indexing from Elasticsearch to Yelp's Lucene-based Nrtsearch. Python Kafka consumers stream updates over gRPC to Java indexers on Kubernetes; shadow traffic before each cutover caught ranking gaps early.</p>
+            <div class="bars" aria-label="Search p99, before and after"><div><span>before</span><i style="width:100%"></i></div><div><span>after</span><i class="now" style="width:75%"></i></div></div>
+            <ul class="stack"><li>Lucene</li><li>Kafka</li><li>gRPC</li><li>Kubernetes</li></ul>
+          </div>
+        </li>
+        <li class="item">
+          <div class="metric">~500<small>labeled prompts</small></div>
+          <div>
+            <h3>LLM evaluation that gates releases <span class="co">· Workday</span></h3>
+            <p>A Dockerized Python pipeline in CI/CD that scores groundedness, refusal accuracy and latency on every build, and blocks the release when quality regresses.</p>
+            <ul class="stack"><li>Python</li><li>Docker</li><li>CI/CD</li></ul>
+          </div>
+        </li>
+        <li class="item">
+          <svg class="glyph" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="7" width="15" height="10" rx="2"/><path d="M19 12h5a3 3 0 013 3v4"/><rect x="15" y="19" width="15" height="10" rx="2"/></svg>
+          <div>
+            <h3>Agent function calling <span class="co">· Workday, design lead</span></h3>
+            <p>Designed how agents call Workday REST APIs through the Agent Gateway: JSON-schema validation on every call, audit logging, and human approval before any write.</p>
+<pre class="call" aria-label="Example tool call"><span class="k">"tool"</span>: <span class="s">"request_compensation_change"</span>,
+<span class="k">"schema"</span>: <span class="s">"valid"</span>, <span class="k">"audit"</span>: <span class="s">"logged"</span>, <span class="k">"write"</span>: <span class="s">true</span></pre>
+            <span class="hold">Paused until a manager approves</span>
+          </div>
+        </li>
+        <li class="item">
+          <div class="metric">3×<small>faster deploys</small></div>
+          <div>
+            <h3>Developer console for Extend <span class="co">· Workday</span></h3>
+            <p>Java REST APIs and React/TypeScript screens on Canvas Kit that cut app deployment from about 30 minutes to 10.</p>
+            <div class="bars" aria-label="Deploy time, before and after"><div><span>30 min</span><i style="width:100%"></i></div><div><span>10 min</span><i class="now" style="width:33.3%"></i></div></div>
+            <ul class="stack"><li>Java</li><li>React</li><li>TypeScript</li><li>Canvas Kit</li></ul>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="sec" id="skills" aria-labelledby="skills-h">
+      <h2 class="sec-h" id="skills-h" style="display:block">Tools</h2>
+      <div class="skills">
+        <div><h3>AI and LLMs</h3><p>LLM integration, RAG, embeddings, vector search, function calling, agents, evaluation, guardrails, prompt engineering</p></div>
+        <div><h3>Backend</h3><p>Java, Python, REST and gRPC APIs, microservices, distributed systems, event-driven design, Kafka, .NET</p></div>
+        <div><h3>Data and search</h3><p>PostgreSQL, MySQL, SQL Server, Lucene, Elasticsearch</p></div>
+        <div><h3>Cloud and frontend</h3><p>AWS, Docker, Kubernetes, CI/CD, React, TypeScript, Workday Canvas Kit</p></div>
+      </div>
+    </section>
+
+    <section class="sec contact" id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">From demo to production.</h2>
+      <p class="lead">Have an AI feature stuck between prototype and production, or a backend or AI platform role to fill? Send a note and I'll reply within two business days.</p>
       <form class="cform" id="cform" action="https://formsubmit.co/shefrank000@gmail.com" method="POST" novalidate>
         <input type="hidden" name="_subject" value="New message from fshe113.github.io">
         <input type="hidden" name="_template" value="table">
@@ -526,193 +381,189 @@
           <label>Email<input name="email" type="email" autocomplete="email" required></label>
         </div>
         <label><span>Company <span class="opt">(optional)</span></span><input name="company" autocomplete="organization"></label>
-        <label>Message<textarea name="message" rows="5" required placeholder="What are you working on?"></textarea></label>
+        <label>Message<textarea name="message" rows="4" required placeholder="What are you working on?"></textarea></label>
         <div class="cform-foot">
           <button type="submit" class="send">Send message</button>
           <p class="cform-status" id="cform-status" role="status" aria-live="polite"></p>
         </div>
       </form>
-    </div>
-    <div class="fine">
-      <span>B.S. Computer Science, UCLA, 2016</span>
-      <span>© 2026 Frank She</span>
-    </div>
+      <div class="reach">
+        <span>Phone <a href="tel:+15598072280">(559) 807-2280</a></span>
+        <span>Hercules, CA · Pacific time</span>
+        <a href="resume.pdf" download>Résumé (PDF)</a>
+      </div>
+      <p class="foot">B.S. Computer Science, UCLA, 2016. Designed and built by hand; set in Geist. © 2026 Frank She.</p>
+    </section>
+  </main>
+</div>
+
+<!-- Command palette -->
+<dialog class="cmdk" id="cmdk" aria-label="Quick actions">
+  <div class="cmdk-box">
+    <input id="cmdk-q" type="text" placeholder="Type a command or search…" autocomplete="off" aria-controls="cmdk-list" aria-label="Search actions">
+    <ul id="cmdk-list" role="listbox"></ul>
   </div>
-</footer>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+/* ================= Experience list (newest first) ================= */
+(() => {
+  const START = 2016, END = 2027;
+  const pos = ([y, m]) => ((y + (m - 1) / 12) - START) / (END - START) * 100;
+  const xp = [
+    { from: [2022, 5], to: [2026, 11], when: "2022 — 2026", title: "Senior Software Engineer", co: "Workday",
+      pts: ["Built Java microservices on AWS for the AI Gateway, routing Extend and Illuminate requests to LLMs with tenant-scoped auth, PII redaction and token quotas, from launch in September 2023.",
+            "Designed permission-aware RAG for Illuminate agents and led the system design for agent function calling with human approval for writes.",
+            "Created the Python evaluation pipeline that blocks regressions in CI/CD.",
+            "On Extend (2022–23), shipped Java APIs and React/TypeScript console screens that cut deploys from ~30 to ~10 minutes."],
+      stack: ["Java", "Python", "AWS", "React", "TypeScript"] },
+    { from: [2019, 12], to: [2022, 5], when: "2019 — 2022", title: "Software Engineer", co: "Yelp",
+      pts: ["Moved business-search indexing from Elasticsearch to Nrtsearch, cutting search p99 by ~25%.",
+            "Delivered COVID-19 health and safety attributes end to end in 2020: Python APIs, MySQL schema and React forms."],
+      stack: ["Python", "Java", "Kafka", "gRPC", "Kubernetes", "React"] },
+    { from: [2018, 1], to: [2019, 12], when: "2018 — 2019", title: "Software Engineer", co: "Inkling",
+      pts: ["Built REST APIs and a React authoring UI for Learning Pathways, assembling reusable modules into role-based courses.",
+            "Wrote PostgreSQL aggregation jobs that gave frontline managers completion and quiz results by team."],
+      stack: ["REST", "React", "PostgreSQL"] },
+    { from: [2016, 9], to: [2017, 7], when: "2016 — 2017", title: "Software Engineer", co: "MeridianLink",
+      pts: ["Extended LoansPQ with C#/.NET services and SQL Server stored procedures for credit-bureau pulls and loan decisioning."],
+      stack: ["C#", ".NET", "SQL Server"] }
+  ];
+  document.getElementById("xp-list").innerHTML = xp.map(x => {
+    const l = pos(x.from), w = pos([x.to[0], x.to[1] + 1]) - l;
+    return `<li class="item">
+      <div class="when">${x.when}<span class="span-bar" title="Position in a 2016–2026 timeline"><i style="left:${l}%;width:${w}%"></i></span></div>
+      <div><h3>${x.title} <span class="co">· ${x.co}</span></h3>
+        <ul class="pts">${x.pts.map(p => `<li>${p}</li>`).join("")}</ul>
+        <ul class="stack">${x.stack.map(s => `<li>${s}</li>`).join("")}</ul></div>
+    </li>`;
+  }).join("");
+})();
+
 /* ================= Gateway console ================= */
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const P = (real, mask) => `<span class="pii"><span class="real">${real}</span><span class="mask">${mask}</span></span>`;
   const scenarios = [
-    {
-      meta: "tenant acme-corp · user hr_partner · groups HR, Absence",
+    { meta: "tenant acme-corp · user hr_partner · groups HR, Absence",
       prompt: `Summarize ${P("Maria Lopez", "[PERSON_1]")}'s leave balance. Her SSN is ${P("512-44-9087", "[SSN]")}.`,
-      steps: [
-        ["ok", "Tenant-scoped auth", "acme-corp verified", 8],
-        ["ok", "PII redaction", "2 entities masked before the model", 14, "redact"],
-        ["ok", "Token quota", "1,180 of 50,000 tokens used today", 2],
-        ["ok", "Permission-aware retrieval", "3 of 3 documents allowed", 41],
-        ["ok", "LLM routing", "sent to the summarization model", 612],
-      ],
-      who: "model response",
-      out: `<span class="tok">[PERSON_1]</span> has 11.5 days of leave left and one request waiting for approval.`
-    },
-    {
-      meta: "tenant acme-corp · user hr_partner · groups HR, Absence",
+      steps: [["ok", "Tenant-scoped auth", "acme-corp verified", 8], ["ok", "PII redaction", "2 entities masked before the model", 14, "redact"],
+              ["ok", "Token quota", "1,180 of 50,000 tokens used today", 2], ["ok", "Permission-aware retrieval", "3 of 3 documents allowed", 41],
+              ["ok", "LLM routing", "sent to the summarization model", 612]],
+      who: "model response", out: `<span class="tok">[PERSON_1]</span> has 11.5 days of leave left and one request waiting for approval.` },
+    { meta: "tenant acme-corp · user hr_partner · groups HR, Absence",
       prompt: `What is ${P("Dana Whitfield", "[PERSON_1]")}'s current salary?`,
-      steps: [
-        ["ok", "Tenant-scoped auth", "acme-corp verified", 7],
-        ["ok", "PII redaction", "1 entity masked", 11, "redact"],
-        ["ok", "Token quota", "1,204 of 50,000 tokens used today", 2],
-        ["stop", "Permission-aware retrieval", "4 found, 4 removed: needs Compensation group", 38],
-        ["ok", "LLM routing", "answered without restricted data", 344],
-      ],
-      who: "model response",
-      out: `I can't share that. Compensation records need the Compensation security group.`
-    },
-    {
-      meta: "tenant acme-corp · user manager_ops · groups Manager",
+      steps: [["ok", "Tenant-scoped auth", "acme-corp verified", 7], ["ok", "PII redaction", "1 entity masked", 11, "redact"],
+              ["ok", "Token quota", "1,204 of 50,000 tokens used today", 2], ["stop", "Permission-aware retrieval", "4 found, 4 removed: needs Compensation group", 38],
+              ["ok", "LLM routing", "answered without restricted data", 344]],
+      who: "model response", out: `I can't share that. Compensation records need the Compensation security group.` },
+    { meta: "tenant acme-corp · user manager_ops · groups Manager",
       prompt: `Give ${P("Sam Ortiz", "[PERSON_1]")} a 5% raise starting next month.`,
-      steps: [
-        ["ok", "Tenant-scoped auth", "acme-corp verified", 9],
-        ["ok", "PII redaction", "1 entity masked", 10, "redact"],
-        ["ok", "Agent tool call", "request_compensation_change · JSON schema valid", 488],
-        ["ok", "Audit log", "event written", 6],
-        ["wait", "Human approval", "write action paused until a manager approves", null],
-      ],
-      who: "agent",
-      out: `Drafted the change for <span class="tok">[PERSON_1]</span>. It runs once a manager approves it.`
-    }
+      steps: [["ok", "Tenant-scoped auth", "acme-corp verified", 9], ["ok", "PII redaction", "1 entity masked", 10, "redact"],
+              ["ok", "Agent tool call", "request_compensation_change · schema valid", 488], ["ok", "Audit log", "event written", 6],
+              ["wait", "Human approval", "write paused until a manager approves", null]],
+      who: "agent", out: `Drafted the change for <span class="tok">[PERSON_1]</span>. It runs once a manager approves it.` }
   ];
-
   const $ = id => document.getElementById(id);
   const req = document.querySelector(".c-req");
   let timers = [], current = 0;
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
-
   function run(i) {
-    timers.forEach(clearTimeout); timers = [];
-    current = i;
+    timers.forEach(clearTimeout); timers = []; current = i;
     document.querySelectorAll(".c-tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.s == i));
     const s = scenarios[i];
-    $("c-meta").textContent = s.meta;
-    $("c-prompt").innerHTML = s.prompt;
-    req.classList.remove("redacted");
-    $("c-who").textContent = s.who;
-    $("c-out").innerHTML = "";
-    $("c-steps").innerHTML = s.steps.map(([st, l, d, ms]) =>
-      `<li class="${st}"><span class="dot"></span><span class="lbl">${l}<span class="det">${d}</span></span><span class="ms">${ms == null ? "—" : ms + " ms"}</span></li>`).join("");
-    const lis = [...$("c-steps").children];
-    let total = 0;
-    $("c-total").textContent = "0 ms";
-
-    const step = 520, start = reduce ? 0 : 450;
+    $("c-meta").textContent = s.meta; $("c-prompt").innerHTML = s.prompt; req.classList.remove("redacted");
+    $("c-who").textContent = s.who; $("c-out").innerHTML = "";
+    $("c-steps").innerHTML = s.steps.map(([st, l, d, ms]) => `<li class="${st}"><span class="dot"></span><span class="lbl">${l}<span class="det">${d}</span></span><span class="ms">${ms == null ? "—" : ms + " ms"}</span></li>`).join("");
+    const lis = [...$("c-steps").children]; let total = 0; $("c-total").textContent = "0 ms";
+    const step = 480, start = reduce ? 0 : 350;
     s.steps.forEach((st, k) => {
-      const show = () => {
-        lis[k].classList.add("on");
-        if (st[4] === "redact") req.classList.add("redacted");
-        total += st[3] || 0;
-        $("c-total").textContent = total.toLocaleString() + " ms";
-      };
+      const show = () => { lis[k].classList.add("on"); if (st[4] === "redact") req.classList.add("redacted"); total += st[3] || 0; $("c-total").textContent = total.toLocaleString() + " ms"; };
       reduce ? show() : later(show, start + k * step);
     });
-    const outAt = start + s.steps.length * step;
     if (reduce) { $("c-out").innerHTML = s.out; return; }
-    later(() => typeOut(s.out), outAt);
+    later(() => typeOut(s.out), start + s.steps.length * step);
   }
-
-  // Types the response word by word, keeping inline token markup intact.
   function typeOut(html) {
     const parts = html.split(/(<span class="tok">.*?<\/span>|\s+)/).filter(Boolean);
     const el = $("c-out"); let k = 0, acc = "";
-    const tick = () => {
-      acc += parts[k++];
-      el.innerHTML = acc + (k < parts.length ? '<span class="caret"></span>' : "");
-      if (k < parts.length) later(tick, 38);
-    };
+    const tick = () => { acc += parts[k++]; el.innerHTML = acc + (k < parts.length ? '<span class="caret"></span>' : ""); if (k < parts.length) later(tick, 36); };
     tick();
   }
-
-  document.querySelector(".c-tabs").addEventListener("click", e => {
-    const b = e.target.closest("button"); if (b) run(+b.dataset.s);
-  });
+  document.querySelector(".c-tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) run(+b.dataset.s); });
   $("c-replay").addEventListener("click", () => run(current));
   run(0);
-})();
-
-/* ================= Career trace ================= */
-(() => {
-  const spans = [
-    { name: "MeridianLink", role: "Software Engineer", c: "var(--slate)", from: [2016, 9], to: [2017, 7], where: "C# · .NET · SQL Server",
-      points: ["Extended LoansPQ, MeridianLink's consumer loan origination system, with C#/.NET services and SQL Server stored procedures for credit-bureau pulls and loan decisioning at credit unions."] },
-    { name: "Inkling", role: "Software Engineer", c: "var(--teal)", from: [2018, 1], to: [2019, 12], where: "REST · React · PostgreSQL",
-      points: ["Built REST APIs and a React authoring UI for Inkling Learning Pathways, so enterprise trainers could assemble reusable content modules into role-based courses.",
-               "Wrote PostgreSQL aggregation jobs for Advanced Reporting & Analytics, giving frontline managers completion and quiz results by team."] },
-    { name: "Yelp", role: "Software Engineer", c: "var(--crimson)", from: [2019, 12], to: [2022, 5], where: "Python · Java · Kafka · gRPC · Kubernetes · MySQL · React",
-      points: ["Moved business-search indexing from Elasticsearch to Nrtsearch, with Python Kafka consumers streaming updates over gRPC to Java indexers on Kubernetes.",
-               "Ran shadow traffic comparing result overlap and p99 latency before each cutover, catching ranking gaps early and cutting search p99 by about 25%."],
-      children: [{ name: "COVID-19 health & safety attributes", from: [2020, 1], to: [2020, 12],
-        points: ["Delivered end to end in 2020: Python APIs, MySQL schema and React forms that let business owners update their hours and safety measures."] }] },
-    { name: "Workday", role: "Senior Software Engineer", c: "var(--cobalt)", from: [2022, 5], to: [2026, 11], where: "Java · Python · AWS · React · TypeScript",
-      points: ["Built Java microservices on AWS for the Workday AI Gateway, routing Extend and Illuminate requests to LLMs.",
-               "Designed permission-aware RAG for Illuminate agents and led the system design for agent function calling.",
-               "Created the Python LLM evaluation pipeline that gates releases in CI/CD."],
-      children: [
-        { name: "Workday Extend", from: [2022, 5], to: [2023, 12],
-          points: ["Java REST APIs and React/TypeScript developer-console screens on Canvas Kit; app deployment went from about 30 minutes to 10."] },
-        { name: "AI Gateway & Illuminate agents", from: [2023, 9], to: [2026, 11],
-          points: ["From launch in September 2023: tenant-scoped auth, PII-redaction guardrails, token quotas and LLM routing.",
-                   "Permission-aware RAG, agent function calling with human approval for writes, and the evaluation pipeline."] }] }
-  ];
-  const START = 2016, END = 2027;
-  const toX = ([y, m]) => ((y + (m - 1) / 12) - START) / (END - START) * 100;
-  const months = (a, b) => (b[0] - a[0]) * 12 + (b[1] - a[1]) + 1;
-  const fmt = n => { const y = Math.floor(n / 12), m = n % 12; return (y ? y + "y" : "") + (y && m ? " " : "") + (m ? m + "m" : ""); };
-  const mon = ([y, m]) => new Date(y, m - 1).toLocaleString("en-US", { month: "short" }) + " " + y;
-
-  const ticks = document.getElementById("ticks"), grid = [];
-  for (let y = START; y <= END; y++) {
-    const x = (y - START) / (END - START) * 100;
-    if (y > START && y < END && y % 2 === 0) ticks.insertAdjacentHTML("beforeend", `<span style="left:${x}%">${y}</span>`);
-    grid.push(`linear-gradient(to right, transparent calc(${x}% - .5px), #EEF1F5 calc(${x}% - .5px), #EEF1F5 calc(${x}% + .5px), transparent calc(${x}% + .5px))`);
+  // Replay the first request the first time the demo scrolls into view.
+  if (!reduce) {
+    const io = new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { run(0); o.disconnect(); } }, { threshold: 0.35 });
+    io.observe(document.querySelector(".console"));
   }
-  document.getElementById("trace").style.setProperty("--gridlines", grid.join(","));
-
-  const rows = document.getElementById("rows");
-  let id = 0, total = 0;
-  const addRow = (s, color, child) => {
-    const did = "d" + (id++), left = toX(s.from), width = toX([s.to[0], s.to[1] + 1]) - left, n = months(s.from, s.to);
-    rows.insertAdjacentHTML("beforeend", `
-      <div class="t-row ${child ? "child" : ""}" role="button" tabindex="0" aria-expanded="false" aria-controls="${did}">
-        <div class="t-label">
-          <svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-          ${child ? "" : `<span class="dot" style="background:${color}"></span>`}
-          <span class="stack"><span class="name">${s.name}</span>${child ? "" : `<span class="role">${s.role}</span>`}</span>
-        </div>
-        <div class="t-lane"><div class="t-span" style="left:${left}%;width:${width}%;background:${color}" title="${mon(s.from)} – ${mon(s.to)}"></div></div>
-        <div class="t-dur">${fmt(n)}</div>
-      </div>
-      <div class="t-detail" id="${did}" style="--c:${color}">
-        <p class="where">${mon(s.from)} – ${mon(s.to)}${s.where ? "  ·  " + s.where : ""}</p>
-        <ul>${s.points.map(p => `<li>${p}</li>`).join("")}</ul>
-      </div>`);
-    return n;
-  };
-  // Most recent first: newest company at the top, newest project first within it.
-  [...spans].reverse().forEach(s => { total += addRow(s, s.c, false); [...(s.children || [])].reverse().forEach(ch => addRow(ch, s.c, true)); });
-  document.getElementById("total-dur").textContent = fmt(total);
-
-  rows.addEventListener("click", e => { const r = e.target.closest(".t-row"); if (r) r.setAttribute("aria-expanded", r.getAttribute("aria-expanded") !== "true"); });
-  rows.addEventListener("keydown", e => { const r = e.target.closest(".t-row"); if (r && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); r.click(); } });
-  rows.querySelector(".t-row:not(.child)").setAttribute("aria-expanded", "true");
+  window.__runDemo = run;
 })();
-</script>
-<script>
-/* ================= Contact form =================
-   Sends through FormSubmit's AJAX endpoint (no backend needed on GitHub Pages).
-   Without JavaScript, the form still posts normally to the same service. */
+
+/* ================= Pointer light, section tracking, theme ================= */
+(() => {
+  const spot = document.querySelector(".spot");
+  if (matchMedia("(hover: hover)").matches) {
+    addEventListener("pointermove", e => { spot.style.setProperty("--x", e.clientX + "px"); spot.style.setProperty("--y", e.clientY + "px"); }, { passive: true });
+  }
+  const links = [...document.querySelectorAll(".toc a")];
+  const map = new Map(links.map(a => [a.getAttribute("href").slice(1), a]));
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.setAttribute("aria-current", a === map.get(e.target.id)));
+  }), { rootMargin: "-35% 0px -55% 0px" });
+  map.forEach((_, id) => io.observe(document.getElementById(id)));
+
+  const root = document.documentElement, label = document.getElementById("theme-label");
+  const sync = () => { label.textContent = root.dataset.theme === "dark" ? "Light" : "Dark"; document.querySelector('meta[name="theme-color"]').content = root.dataset.theme === "dark" ? "#0A1020" : "#F6F7FA"; };
+  window.__toggleTheme = () => { root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark"; localStorage.setItem("theme", root.dataset.theme); sync(); };
+  document.getElementById("theme").addEventListener("click", window.__toggleTheme);
+  sync();
+  if (!/Mac|iPhone|iPad/.test(navigator.platform)) document.getElementById("kbd-hint").textContent = "Ctrl K";
+})();
+
+/* ================= Command palette ================= */
+(() => {
+  const dlg = document.getElementById("cmdk"), q = document.getElementById("cmdk-q"), list = document.getElementById("cmdk-list"), toast = document.getElementById("toast");
+  const say = msg => { toast.textContent = msg; toast.classList.add("show"); clearTimeout(say.t); say.t = setTimeout(() => toast.classList.remove("show"), 1800); };
+  const go = id => () => document.getElementById(id).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  const actions = [
+    { label: "Send Frank a message", g: "Contact", run: () => { go("contact")(); setTimeout(() => document.querySelector('#cform [name="name"]').focus({ preventScroll: true }), 450); } },
+    { label: "Copy phone number", g: "Contact", run: async () => { try { await navigator.clipboard.writeText("(559) 807-2280"); say("Phone number copied"); } catch { say("(559) 807-2280"); } } },
+    { label: "Call (559) 807-2280", g: "Contact", run: () => { location.href = "tel:+15598072280"; } },
+    { label: "Download résumé", g: "File", run: () => { const a = document.createElement("a"); a.href = "resume.pdf"; a.download = ""; a.click(); } },
+    { label: "Run the gateway demo", g: "Demo", run: () => { go("demo")(); window.__runDemo(0); } },
+    { label: "Go to experience", g: "Navigate", run: go("experience") },
+    { label: "Go to selected work", g: "Navigate", run: go("work") },
+    { label: "Switch light or dark theme", g: "Theme", run: () => window.__toggleTheme() }
+  ];
+  let shown = actions, sel = 0;
+  const render = () => {
+    const t = q.value.trim().toLowerCase();
+    shown = actions.filter(a => (a.label + " " + a.g).toLowerCase().includes(t));
+    sel = Math.min(sel, Math.max(shown.length - 1, 0));
+    list.innerHTML = shown.length ? shown.map((a, i) => `<li role="option" id="cmd-${i}" aria-selected="${i === sel}" data-i="${i}"><span>${a.label}</span><span class="g">${a.g}</span></li>`).join("")
+                                  : `<li class="empty" aria-disabled="true">No matching actions. Try "message", "résumé" or "theme".</li>`;
+    q.setAttribute("aria-activedescendant", shown.length ? "cmd-" + sel : "");
+  };
+  const open = () => { q.value = ""; sel = 0; render(); dlg.showModal(); q.focus(); };
+  const exec = i => { const a = shown[i]; if (!a) return; dlg.close(); a.run(); };
+  document.getElementById("open-cmdk").addEventListener("click", open);
+  addEventListener("keydown", e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); dlg.open ? dlg.close() : open(); } });
+  q.addEventListener("input", () => { sel = 0; render(); });
+  q.addEventListener("keydown", e => {
+    if (!shown.length) return;
+    if (e.key === "ArrowDown") { e.preventDefault(); sel = (sel + 1) % shown.length; render(); }
+    if (e.key === "ArrowUp") { e.preventDefault(); sel = (sel - 1 + shown.length) % shown.length; render(); }
+    if (e.key === "Enter") { e.preventDefault(); exec(sel); }
+  });
+  list.addEventListener("click", e => { const li = e.target.closest("li[data-i]"); if (li) exec(+li.dataset.i); });
+  list.addEventListener("mousemove", e => { const li = e.target.closest("li[data-i]"); if (li && +li.dataset.i !== sel) { sel = +li.dataset.i; render(); } });
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+})();
+
+/* ================= Contact form (FormSubmit AJAX; plain POST without JS) ================= */
 (() => {
   const form = document.getElementById("cform"), status = document.getElementById("cform-status"), btn = form.querySelector(".send");
   const say = (msg, cls) => { status.textContent = msg; status.className = "cform-status " + (cls || ""); };
@@ -727,9 +578,7 @@
     if (form._honey.value) return;
     btn.disabled = true; btn.textContent = "Sending…"; say("");
     try {
-      const res = await fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
-        method: "POST", headers: { Accept: "application/json" }, body: new FormData(form)
-      });
+      const res = await fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || String(data.success) === "false") throw new Error(data.message || res.status);
       form.reset(); say("Message sent. I'll reply within two business days.", "ok");
@@ -738,20 +587,6 @@
     } finally { btn.disabled = false; btn.textContent = "Send message"; }
   });
   form.addEventListener("input", e => e.target.removeAttribute("aria-invalid"));
-})();
-</script>
-<script>
-/* Top bar: solid once the page scrolls; underline the section in view */
-(() => {
-  const bar = document.getElementById("topbar");
-  const onScroll = () => bar.classList.toggle("solid", scrollY > 40);
-  addEventListener("scroll", onScroll, { passive: true }); onScroll();
-  const links = [...bar.querySelectorAll("nav a:not(.cta)")];
-  const map = new Map(links.map(a => [a.getAttribute("href").slice(1), a]));
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) links.forEach(a => a.setAttribute("aria-current", a === map.get(e.target.id)));
-  }), { rootMargin: "-45% 0px -50% 0px" });
-  map.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
 })();
 </script>
 </body>
