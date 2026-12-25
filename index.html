@@ -207,11 +207,37 @@
 
   /* ---------- contact ---------- */
   .contact { margin-top: 140px; background: var(--night); color: var(--paper); padding: 110px 0 44px; position: relative; overflow: hidden; }
-  .contact h2 { font-size: clamp(48px, 9vw, 132px); font-weight: 900; letter-spacing: -0.06em; line-height: .88; margin: 0 0 40px; }
+  .contact h2 { font-size: clamp(44px, 6.2vw, 92px); font-weight: 900; letter-spacing: -0.06em; line-height: .88; margin: 0 0 40px; }
   .contact h2 span { display: block; color: transparent; -webkit-text-stroke: 2px var(--signal); }
-  .contact .lines { display: flex; flex-wrap: wrap; gap: 12px 32px; font-size: 19px; }
-  .contact .lines a { text-decoration-color: rgba(242,244,247,.35); text-underline-offset: 6px; }
-  .contact .lines a:hover { text-decoration-color: var(--paper); }
+  .contact-grid { display: grid; grid-template-columns: 1fr minmax(0, 520px); gap: 64px; align-items: start; }
+  .contact-lede { color: var(--mist); font-size: 18px; max-width: 40ch; margin: 0 0 36px; }
+  .reach { margin: 0; display: grid; gap: 0; max-width: 420px; }
+  .reach > div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--night-line); }
+  .reach dt { color: var(--mist); font-size: 14px; padding-top: 3px; }
+  .reach dd { margin: 0; font-size: 19px; font-weight: 600; }
+  .reach a { text-decoration-color: rgba(242,244,247,.35); text-underline-offset: 6px; }
+  .reach a:hover { text-decoration-color: var(--paper); }
+
+  .cform { background: var(--night-2); border: 1px solid rgba(196,210,255,.18); border-radius: 18px; padding: 28px; display: grid; gap: 16px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); }
+  .cform .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .cform label { display: grid; gap: 7px; font-size: 14px; font-weight: 600; color: var(--paper); }
+  .cform .opt { color: var(--mist); font-weight: 400; }
+  .cform input, .cform textarea {
+    font: 400 16px/1.45 var(--sans); color: var(--paper);
+    background: rgba(8,16,40,.55); border: 1px solid rgba(196,210,255,.22); border-radius: 10px; padding: 11px 13px; width: 100%;
+  }
+  .cform textarea { resize: vertical; min-height: 130px; }
+  .cform input::placeholder, .cform textarea::placeholder { color: #7F8FB3; }
+  .cform input:focus, .cform textarea:focus { outline: none; border-color: var(--signal); box-shadow: 0 0 0 3px rgba(111,140,255,.25); }
+  .cform [aria-invalid="true"] { border-color: var(--rose); }
+  .cform .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .cform-foot { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .send { font: 600 15px var(--sans); background: var(--paper); color: var(--night); border: 0; border-radius: 999px; padding: 12px 22px; cursor: pointer; }
+  .send:hover { background: #fff; }
+  .send[disabled] { opacity: .6; cursor: progress; }
+  .cform-status { margin: 0; font-size: 14px; color: var(--mist); }
+  .cform-status.ok { color: var(--mint); }
+  .cform-status.err { color: var(--rose); }
   .contact .fine { margin-top: 96px; padding-top: 22px; border-top: 1px solid var(--night-line); display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; color: var(--mist); font-size: 14px; }
   .contact :focus-visible { outline-color: #9DB3FF; }
 
@@ -220,6 +246,7 @@
   /* ---------- responsive ---------- */
   @media (max-width: 980px) {
     .hero-grid, .section-head { grid-template-columns: 1fr; gap: 36px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 48px; }
     .section-head p { justify-self: start; }
     .item { grid-template-columns: 70px 1fr; }
     .item > :last-child { grid-column: 2; }
@@ -235,6 +262,10 @@
     .item { grid-template-columns: 1fr; gap: 14px; }
     .item > :last-child { grid-column: auto; }
     .skills { grid-template-columns: 1fr; }
+    .cform { padding: 20px; }
+    .cform .row2 { grid-template-columns: 1fr; }
+    .contact h2 { letter-spacing: -0.045em; }
+    .contact h2 span { -webkit-text-stroke-width: 1.5px; }
     .t-row, .t-axis { grid-template-columns: 1fr 64px; }
     .t-axis .ticks, .t-axis > div:first-child { display: none; }
     .t-axis { grid-template-columns: 1fr; }
@@ -267,8 +298,8 @@
         <p class="lede">I build the backend that enterprise AI runs on.</p>
         <p class="sub">Senior full stack AI engineer, backend-focused, in Java, Python and TypeScript. At Workday I built the AI Gateway and the retrieval, tool-calling and evaluation behind Illuminate agents. Before that, Yelp search.</p>
         <div class="actions">
-          <a class="btn primary" href="mailto:shefrank000@gmail.com">Email me</a>
-          <a class="btn" href="https://www.linkedin.com/in/frank-she-91ba78438" rel="noopener">LinkedIn</a>
+          <a class="btn primary" href="#contact">Get in touch</a>
+          <a class="btn" href="tel:+15598072280">Call (559) 807-2280</a>
           <a class="btn" href="resume.pdf" download>Download résumé</a>
         </div>
         <div class="facts">
@@ -375,15 +406,46 @@
 
 <footer class="contact" id="contact">
   <div class="wrap">
-    <h2>Let's build<span>something real.</span></h2>
-    <div class="lines">
-      <a href="mailto:shefrank000@gmail.com">shefrank000@gmail.com</a>
-      <a href="https://www.linkedin.com/in/frank-she-91ba78438" rel="noopener">LinkedIn</a>
-      <a href="resume.pdf" download>Résumé (PDF)</a>
+    <div class="contact-grid">
+      <div>
+        <h2>Let's build<span>something real.</span></h2>
+        <p class="contact-lede">Hiring for backend or AI platform work, or want a second opinion on an LLM system? Send a note and I'll reply within two business days.</p>
+        <dl class="reach">
+          <div>
+            <dt>Phone</dt>
+            <dd><a href="tel:+15598072280">(559) 807-2280</a></dd>
+          </div>
+          <div>
+            <dt>Based in</dt>
+            <dd>Hercules, CA · Pacific time</dd>
+          </div>
+          <div>
+            <dt>Résumé</dt>
+            <dd><a href="resume.pdf" download>Download PDF</a></dd>
+          </div>
+        </dl>
+      </div>
+
+      <form class="cform" id="cform" action="https://formsubmit.co/shefrank000@gmail.com" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="New message from fshe113.github.io">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="row2">
+          <label>Name<input name="name" autocomplete="name" required></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <label><span>Company <span class="opt">(optional)</span></span><input name="company" autocomplete="organization"></label>
+        <label>Message<textarea name="message" rows="5" required placeholder="What are you working on?"></textarea></label>
+        <div class="cform-foot">
+          <button type="submit" class="send">Send message</button>
+          <p class="cform-status" id="cform-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
     </div>
     <div class="fine">
       <span>B.S. Computer Science, UCLA, 2016</span>
-      <span>Hercules, California</span>
+      <span>© 2026 Frank She</span>
     </div>
   </div>
 </footer>
@@ -548,12 +610,44 @@
       </div>`);
     return n;
   };
-  spans.forEach(s => { total += addRow(s, s.c, false); (s.children || []).forEach(ch => addRow(ch, s.c, true)); });
+  // Most recent first: newest company at the top, newest project first within it.
+  [...spans].reverse().forEach(s => { total += addRow(s, s.c, false); [...(s.children || [])].reverse().forEach(ch => addRow(ch, s.c, true)); });
   document.getElementById("total-dur").textContent = fmt(total);
 
   rows.addEventListener("click", e => { const r = e.target.closest(".t-row"); if (r) r.setAttribute("aria-expanded", r.getAttribute("aria-expanded") !== "true"); });
   rows.addEventListener("keydown", e => { const r = e.target.closest(".t-row"); if (r && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); r.click(); } });
-  rows.querySelectorAll(".t-row:not(.child)")[3].setAttribute("aria-expanded", "true");
+  rows.querySelector(".t-row:not(.child)").setAttribute("aria-expanded", "true");
+})();
+</script>
+<script>
+/* ================= Contact form =================
+   Sends through FormSubmit's AJAX endpoint (no backend needed on GitHub Pages).
+   Without JavaScript, the form still posts normally to the same service. */
+(() => {
+  const form = document.getElementById("cform"), status = document.getElementById("cform-status"), btn = form.querySelector(".send");
+  const say = (msg, cls) => { status.textContent = msg; status.className = "cform-status " + (cls || ""); };
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    let firstBad = null;
+    form.querySelectorAll("[required]").forEach(f => {
+      const bad = !f.value.trim() || (f.type === "email" && !f.checkValidity());
+      f.setAttribute("aria-invalid", bad); if (bad && !firstBad) firstBad = f;
+    });
+    if (firstBad) { say(firstBad.type === "email" && firstBad.value ? "Enter a valid email address." : "Fill in your name, email and message.", "err"); firstBad.focus(); return; }
+    if (form._honey.value) return;
+    btn.disabled = true; btn.textContent = "Sending…"; say("");
+    try {
+      const res = await fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
+        method: "POST", headers: { Accept: "application/json" }, body: new FormData(form)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) === "false") throw new Error(data.message || res.status);
+      form.reset(); say("Message sent. I'll reply within two business days.", "ok");
+    } catch {
+      say("Message didn't send. Check your connection and try again, or call (559) 807-2280.", "err");
+    } finally { btn.disabled = false; btn.textContent = "Send message"; }
+  });
+  form.addEventListener("input", e => e.target.removeAttribute("aria-invalid"));
 })();
 </script>
 </body>
