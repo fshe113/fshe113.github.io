@@ -38,6 +38,28 @@
   html { scroll-behavior: smooth; }
   body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
+  ::selection { background: var(--signal); color: #fff; }
+  /* fine film grain used on the dark sections */
+  .grain::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .09; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ================= FLOATING NAV ================= */
+  .fnav {
+    position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 50;
+    display: flex; align-items: center; gap: 4px; padding: 6px;
+    background: rgba(14,27,61,.62); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    border: 1px solid rgba(196,210,255,.18); border-radius: 999px;
+    box-shadow: 0 12px 40px -12px rgba(8,16,40,.55);
+  }
+  .fnav .mono { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 13px; letter-spacing: -0.04em; color: var(--night); background: var(--paper); text-decoration: none; margin-right: 6px; }
+  .fnav a.lnk { color: var(--mist); text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 999px; transition: color .2s, background .2s; }
+  .fnav a.lnk:hover { color: var(--paper); }
+  .fnav a.lnk[aria-current="true"] { color: var(--paper); background: rgba(196,210,255,.14); }
+  .fnav .cta { margin-left: 6px; background: var(--signal); color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; padding: 8px 16px; border-radius: 999px; }
+  .fnav .cta:hover { background: #8AA1FF; }
+  .fnav :focus-visible { outline-color: #9DB3FF; }
   :focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 4px; }
   .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 32px; }
 
@@ -49,7 +71,20 @@
     color: var(--paper);
     position: relative;
     overflow: hidden;
-    padding-bottom: 96px;
+    padding-bottom: 110px;
+    isolation: isolate;
+  }
+  .aura { position: absolute; inset: 4% -14% auto auto; width: 70vw; height: 70vw; max-width: 1100px; max-height: 1100px; pointer-events: none; z-index: -1; }
+  .aura i { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; }
+  .aura i:nth-child(1) { width: 55%; height: 55%; left: 20%; top: 15%; background: #3B5BFF; }
+  .aura i:nth-child(2) { width: 38%; height: 38%; left: 52%; top: 42%; background: #23B8A0; opacity: .32; }
+  .aura i:nth-child(3) { width: 30%; height: 30%; left: 10%; top: 50%; background: #8A5CFF; opacity: .35; }
+  @media (prefers-reduced-motion: no-preference) {
+    .aura i:nth-child(1) { animation: drift1 26s ease-in-out infinite alternate; }
+    .aura i:nth-child(2) { animation: drift2 32s ease-in-out infinite alternate; }
+    .aura i:nth-child(3) { animation: drift1 38s ease-in-out infinite alternate-reverse; }
+    @keyframes drift1 { to { transform: translate(-12%, 10%) scale(1.12); } }
+    @keyframes drift2 { to { transform: translate(14%, -12%) scale(.9); } }
   }
   /* the same year-grid the career trace uses, faint behind the hero */
   .hero::before {
@@ -62,7 +97,7 @@
   .hero :focus-visible { outline-color: #9DB3FF; }
   .hero > .wrap { position: relative; }
 
-  .bar { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; font-size: 15px; }
+  .bar { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; font-size: 15px; min-height: 86px; }
   .bar strong { font-weight: 700; }
   .status { display: inline-flex; align-items: center; gap: 8px; color: var(--mist); margin-left: 18px; font-weight: 400; }
   .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(63,210,176,.18); }
@@ -79,9 +114,12 @@
     white-space: nowrap;
   }
   .hero-name span { display: block; }
+  .hero-name span:first-child { background: linear-gradient(180deg, #FFFFFF 30%, #C9D4F5); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .hero-name span + span { color: transparent; -webkit-text-stroke: 2px var(--signal); }
 
   .hero-grid { display: grid; grid-template-columns: 1fr 1.08fr; gap: 64px; align-items: start; margin-top: 56px; }
+  @media (min-width: 981px) { .hero-grid .console { margin-top: -210px; } }
+  @media (max-width: 1240px) { .status { display: none !important; } }
   .lede { font-size: clamp(22px, 2.3vw, 30px); line-height: 1.3; font-weight: 500; letter-spacing: -0.02em; max-width: 24ch; margin: 0 0 22px; }
   .sub { color: var(--mist); max-width: 44ch; margin: 0 0 30px; font-size: 16.5px; }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -95,10 +133,12 @@
 
   /* ---- live gateway console ---- */
   .console {
-    background: linear-gradient(180deg, var(--night-2), #11204B);
-    border: 1px solid rgba(196,210,255,.18);
-    border-radius: 18px;
-    box-shadow: 0 40px 80px -30px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.06);
+    background: linear-gradient(180deg, rgba(27,46,104,.72), rgba(14,27,61,.78));
+    backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3);
+    border: 1px solid rgba(196,210,255,.22);
+    border-radius: 22px;
+    box-shadow: 0 50px 100px -30px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.10);
+    position: relative;
     font-family: var(--mono);
     font-size: 13px;
     overflow: hidden;
@@ -187,16 +227,55 @@
   .t-detail .where { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); margin: 0 0 12px; }
 
   /* ---------- work ---------- */
-  .work { border-top: 3px solid var(--ink); }
-  .item { display: grid; grid-template-columns: 90px 1fr 1.3fr; gap: 36px; padding: 36px 0; border-bottom: 1px solid var(--rule); align-items: start; }
-  .item .big { font-size: 44px; font-weight: 900; letter-spacing: -0.05em; line-height: .9; color: var(--cobalt); }
-  .item .big small { display: block; font-size: 12px; letter-spacing: 0; font-weight: 500; color: var(--ink-soft); margin-top: 8px; line-height: 1.3; }
-  .item .glyph { width: 52px; height: 52px; color: var(--cobalt); }
-  .item h3 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.03em; line-height: 1.12; font-weight: 800; }
-  .item .org { color: var(--ink-soft); font-size: 15px; }
-  .item p { margin: 0; max-width: 62ch; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
-  .tags span { font-size: 13px; padding: 3px 11px; border-radius: 999px; background: #E4E9F0; }
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .tile { background: var(--panel); border: 1px solid var(--rule); border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 18px; position: relative; overflow: hidden; }
+  .tile.a { grid-column: span 4; grid-row: span 2; background: var(--night); color: var(--paper); border-color: transparent; }
+  .tile.b, .tile.c { grid-column: span 2; }
+  .tile.d, .tile.e { grid-column: span 3; }
+  .tile .org { font-size: 13px; color: var(--ink-soft); font-weight: 500; }
+  .tile.a .org { color: var(--mist); }
+  .tile h3 { margin: 4px 0 0; font-size: 24px; line-height: 1.12; letter-spacing: -0.03em; font-weight: 800; }
+  .tile.a h3 { font-size: clamp(28px, 3vw, 38px); max-width: 18ch; }
+  .tile p { margin: 0; font-size: 15.5px; color: var(--ink-soft); max-width: 58ch; }
+  .tile.a p { color: #C6D1EC; font-size: 16.5px; }
+  .tile .vis { margin-top: auto; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags span { font-size: 12.5px; padding: 3px 10px; border-radius: 999px; background: #E9EDF3; }
+  .tile.a .tags span { background: rgba(196,210,255,.12); color: var(--paper); }
+  .metric-xl { font-size: 64px; font-weight: 900; letter-spacing: -0.06em; line-height: .9; color: var(--cobalt); }
+
+  /* RAG visual: retrieved documents, filtered by the asker's security groups */
+  .docs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-family: var(--mono); font-size: 13px; }
+  .docs li { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding: 11px 14px; border-radius: 12px; background: rgba(196,210,255,.07); border: 1px solid rgba(196,210,255,.12); }
+  .docs li b { font-weight: 500; color: var(--paper); }
+  .docs .ok { color: var(--mint); }
+  .docs .no { color: var(--rose); }
+  .docs li.blocked b { color: #8E9CC0; text-decoration: line-through; text-decoration-color: rgba(255,107,125,.6); }
+  .q { display: grid; grid-template-columns: 56px 1fr; gap: 6px 12px; padding: 14px 16px; border-radius: 14px; background: rgba(111,140,255,.12); border: 1px solid rgba(111,140,255,.28); font-size: 14px; margin-bottom: 14px; }
+  .q-l { font-family: var(--mono); font-size: 12px; color: var(--mist); padding-top: 2px; }
+  .q-t { color: var(--paper); }
+  .flowline { display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 11.5px; color: var(--mist); margin: 0 4px 10px; }
+  .flowline span::before { content: "↓ "; color: var(--signal); }
+  .docs-cap { font-size: 12.5px; color: var(--mist); margin-top: 10px; }
+
+  /* before/after bars */
+  .bars { display: grid; gap: 10px; font-size: 13px; color: var(--ink-soft); }
+  .bars div { display: grid; grid-template-columns: 54px 1fr; gap: 10px; align-items: center; }
+  .bars i { display: block; height: 12px; border-radius: 6px; background: #D8DFEA; }
+  .bars i.now { background: var(--cobalt); }
+
+  /* eval gate */
+  .gate { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; }
+  .gate span { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--rule); background: #F6F8FB; }
+  .gate .arrow { border: 0; background: none; padding: 0 2px; color: var(--slate); }
+  .gate .stop { background: #FFE9EC; border-color: #F8C4CC; color: #A32638; font-weight: 600; }
+
+  /* tool call */
+  .call { margin: 0; font-family: var(--mono); font-size: 12.5px; line-height: 1.6; background: #F6F8FB; border: 1px solid var(--rule); border-radius: 14px; padding: 14px 16px; overflow-x: auto; color: var(--ink); }
+  .call .k { color: var(--cobalt); }
+  .call .s { color: var(--teal); }
+  .hold { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #8A5A00; background: #FFF4DB; border: 1px solid #F6DCA0; padding: 5px 12px; border-radius: 999px; }
+  .hold::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
 
   /* ---------- skills ---------- */
   .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 3px solid var(--ink); }
@@ -206,7 +285,7 @@
   .skills li { font-size: 14.5px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--rule); background: var(--panel); }
 
   /* ---------- contact ---------- */
-  .contact { margin-top: 140px; background: var(--night); color: var(--paper); padding: 110px 0 44px; position: relative; overflow: hidden; }
+  .contact { margin-top: 140px; isolation: isolate; background: radial-gradient(900px 500px at 15% 0%, rgba(59,91,255,.28), transparent 60%), var(--night); color: var(--paper); padding: 110px 0 44px; position: relative; overflow: hidden; }
   .contact h2 { font-size: clamp(44px, 6.2vw, 92px); font-weight: 900; letter-spacing: -0.06em; line-height: .88; margin: 0 0 40px; }
   .contact h2 span { display: block; color: transparent; -webkit-text-stroke: 2px var(--signal); }
   .contact-grid { display: grid; grid-template-columns: 1fr minmax(0, 520px); gap: 64px; align-items: start; }
@@ -248,19 +327,24 @@
     .hero-grid, .section-head { grid-template-columns: 1fr; gap: 36px; }
     .contact-grid { grid-template-columns: 1fr; gap: 48px; }
     .section-head p { justify-self: start; }
-    .item { grid-template-columns: 70px 1fr; }
-    .item > :last-child { grid-column: 2; }
+    .bento { grid-template-columns: repeat(2, 1fr); }
+    .tile.a { grid-column: span 2; grid-row: auto; }
+    .tile.b, .tile.c, .tile.d, .tile.e { grid-column: span 1; }
     .skills { grid-template-columns: 1fr 1fr; }
     .t-row, .t-axis { grid-template-columns: 210px 1fr 72px; }
   }
   @media (max-width: 620px) {
     body { font-size: 16px; }
     .wrap { padding: 0 18px; }
-    .bar nav, .status { display: none; }
+    .status { display: none; }
+    .bar { min-height: 70px; }
     .hero-name { margin-top: 28px; }
     .hero-name span + span { -webkit-text-stroke-width: 1.5px; }
-    .item { grid-template-columns: 1fr; gap: 14px; }
-    .item > :last-child { grid-column: auto; }
+    .bento { grid-template-columns: 1fr; }
+    .tile.a, .tile.b, .tile.c, .tile.d, .tile.e { grid-column: auto; }
+    .tile { padding: 22px; border-radius: 20px; }
+    .fnav a.lnk:not([href="#work"]) { display: none; }
+    .fnav { left: auto; right: 12px; transform: none; top: 12px; }
     .skills { grid-template-columns: 1fr; }
     .cform { padding: 20px; }
     .cform .row2 { grid-template-columns: 1fr; }
@@ -279,16 +363,19 @@
 </head>
 <body>
 
-<header class="hero">
+<nav class="fnav" aria-label="Sections">
+  <a class="mono" href="#top" aria-label="Back to top">FS</a>
+  <a class="lnk" href="#career">Career</a>
+  <a class="lnk" href="#work">Work</a>
+  <a class="lnk" href="#skills">Skills</a>
+  <a class="cta" href="#contact">Contact</a>
+</nav>
+
+<header class="hero grain" id="top">
+  <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap">
     <div class="bar">
       <div><strong>Frank She</strong><span class="status"><i></i>Open to senior AI engineering roles</span></div>
-      <nav aria-label="Sections">
-        <a href="#career">Career</a>
-        <a href="#work">Work</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-      </nav>
     </div>
 
     <h1 class="hero-name" aria-label="Frank She"><span>Frank</span><span>She</span></h1>
@@ -347,46 +434,70 @@
       <h2 id="work-h">Selected<br>work</h2>
       <p>Systems I designed or led, and what changed because of them.</p>
     </div>
-    <div class="work">
-      <article class="item">
-        <svg class="glyph" viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M26 6l16 6v12c0 10-7 18-16 22-9-4-16-12-16-22V12z"/><path d="M19 26l5 5 9-10"/></svg>
-        <div><h3>Permission-aware RAG for Illuminate agents</h3><div class="org">Workday</div></div>
+    <div class="bento">
+      <article class="tile a">
         <div>
-          <p>Indexed Workday business objects for vector search, then enforced each user's security groups at query time, so an agent only retrieves HR data the person asking is allowed to see.</p>
-          <div class="tags"><span>RAG</span><span>Embeddings</span><span>Vector search</span><span>Java</span></div>
+          <div class="org">Workday · Illuminate agents</div>
+          <h3>Permission-aware RAG over enterprise HR data</h3>
+        </div>
+        <p>Indexed Workday business objects for vector search, then enforced each user's security groups at query time, so an agent only retrieves what the person asking is allowed to see.</p>
+        <div class="vis">
+          <div class="q">
+            <span class="q-l">query</span><span class="q-t">"How much leave does M. Lopez have, and what's her salary?"</span>
+            <span class="q-l">asker</span><span class="q-t">hr_partner · groups HR, Absence</span>
+          </div>
+          <div class="flowline" aria-hidden="true"><span>vector search · 4 matches</span><span>security filter at query time</span></div>
+          <ul class="docs" aria-label="Example: retrieval results for an HR partner">
+            <li><b>Leave policy · US</b><span class="ok">allowed</span></li>
+            <li><b>Absence record · M. Lopez</b><span class="ok">allowed</span></li>
+            <li class="blocked"><b>Compensation band · L5</b><span class="no">filtered</span></li>
+            <li class="blocked"><b>Salary history · M. Lopez</b><span class="no">filtered</span></li>
+          </ul>
+          <div class="docs-cap">Example: what an HR partner without the Compensation group gets back.</div>
+        </div>
+        <div class="tags"><span>RAG</span><span>Embeddings</span><span>Vector search</span><span>Java</span></div>
+      </article>
+
+      <article class="tile b">
+        <div class="org">Yelp · Nrtsearch migration</div>
+        <div class="metric-xl">−25%</div>
+        <h3>Faster search p99</h3>
+        <p>Moved business-search indexing from Elasticsearch to Lucene-based Nrtsearch, with shadow traffic before every cutover.</p>
+        <div class="bars vis" aria-label="Search p99 before and after">
+          <div><span>Before</span><i style="width:100%"></i></div>
+          <div><span>After</span><i class="now" style="width:75%"></i></div>
         </div>
       </article>
-      <article class="item">
-        <svg class="glyph" viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="6" y="10" width="24" height="16" rx="3"/><path d="M30 18h8a4 4 0 014 4v6"/><rect x="22" y="28" width="24" height="16" rx="3"/><path d="M28 36h12"/></svg>
-        <div><h3>Agent function calling into Workday APIs</h3><div class="org">Workday · system design lead</div></div>
-        <div>
-          <p>Designed how agents call Workday REST APIs through the Agent Gateway: JSON-schema validation on every tool call, audit logging, and a human approval step before any write action.</p>
-          <div class="tags"><span>AI agents</span><span>Function calling</span><span>REST</span><span>Guardrails</span></div>
+
+      <article class="tile c">
+        <div class="org">Workday · LLM evaluation</div>
+        <div class="metric-xl">~500</div>
+        <h3>Labeled prompts gate every release</h3>
+        <p>A Dockerized Python pipeline in CI/CD that blocks a release when quality regresses.</p>
+        <div class="gate vis" aria-label="Evaluation checks">
+          <span>Groundedness</span><span>Refusal accuracy</span><span>Latency</span><span class="arrow">→</span><span class="stop">Block on regression</span>
         </div>
       </article>
-      <article class="item">
-        <div class="big">~500<small>labeled prompts</small></div>
-        <div><h3>LLM evaluation in CI/CD</h3><div class="org">Workday</div></div>
-        <div>
-          <p>A Dockerized Python pipeline that scores groundedness, refusal accuracy and latency, and blocks a release when quality regresses.</p>
-          <div class="tags"><span>Python</span><span>LLM evaluation</span><span>Docker</span><span>CI/CD</span></div>
-        </div>
+
+      <article class="tile d">
+        <div class="org">Workday · Agent Gateway · system design lead</div>
+        <h3>Agents that call real APIs, safely</h3>
+        <p>JSON-schema validation on every tool call, audit logging, and human approval before any write.</p>
+<pre class="call vis" aria-label="Example tool call"><span class="k">"tool"</span>: <span class="s">"request_compensation_change"</span>,
+<span class="k">"schema"</span>: <span class="s">"valid"</span>,  <span class="k">"audit"</span>: <span class="s">"logged"</span>,
+<span class="k">"write"</span>: <span class="s">true</span></pre>
+        <div><span class="hold">Waiting for human approval</span></div>
       </article>
-      <article class="item">
-        <div class="big">−25%<small>search p99</small></div>
-        <div><h3>Search indexing moved to Nrtsearch</h3><div class="org">Yelp</div></div>
-        <div>
-          <p>Moved business-search indexing from Elasticsearch to Nrtsearch, Yelp's Lucene-based engine: Python Kafka consumers stream updates over gRPC to Java indexers on Kubernetes. Shadow traffic before each cutover caught ranking gaps early.</p>
-          <div class="tags"><span>Lucene</span><span>Kafka</span><span>gRPC</span><span>Kubernetes</span></div>
+
+      <article class="tile e">
+        <div class="org">Workday Extend · 2022–23</div>
+        <h3>App deploys cut from 30 to 10 minutes</h3>
+        <p>Java REST APIs and React/TypeScript developer-console screens on Canvas Kit.</p>
+        <div class="bars vis" aria-label="Deploy time before and after">
+          <div><span>30 min</span><i style="width:100%"></i></div>
+          <div><span>10 min</span><i class="now" style="width:33.3%"></i></div>
         </div>
-      </article>
-      <article class="item">
-        <div class="big">3×<small>faster deploys</small></div>
-        <div><h3>App deploys on Workday Extend</h3><div class="org">Workday · 2022–23</div></div>
-        <div>
-          <p>Shipped Java REST APIs and React/TypeScript developer-console screens on Canvas Kit that took app deployment from about 30 minutes to 10.</p>
-          <div class="tags"><span>Java</span><span>React</span><span>TypeScript</span><span>Canvas Kit</span></div>
-        </div>
+        <div class="tags"><span>Java</span><span>React</span><span>TypeScript</span><span>Canvas Kit</span></div>
       </article>
     </div>
   </section>
@@ -404,7 +515,7 @@
   </section>
 </main>
 
-<footer class="contact" id="contact">
+<footer class="contact grain" id="contact">
   <div class="wrap">
     <div class="contact-grid">
       <div>
@@ -648,6 +759,17 @@
     } finally { btn.disabled = false; btn.textContent = "Send message"; }
   });
   form.addEventListener("input", e => e.target.removeAttribute("aria-invalid"));
+})();
+</script>
+<script>
+/* Floating nav: mark the section in view */
+(() => {
+  const links = [...document.querySelectorAll(".fnav a.lnk")];
+  const map = new Map(links.map(a => [a.getAttribute("href").slice(1), a]));
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.setAttribute("aria-current", a === map.get(e.target.id)));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  map.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
 })();
 </script>
 </body>
