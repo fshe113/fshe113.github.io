@@ -10,5 +10,6 @@ A single static page (`index.html`) plus `resume.pdf`. No build step.
 
 ## Editing
 
-- Career trace: edit the `spans` array in the `<script>` at the bottom of `index.html`. Months are 1-based.
+- Experience: edit the `xp` array in the `<script>` at the bottom of `index.html`. Months are 1-based.
+- Contact form: posts through FormSubmit to the address in the form's `action`. The first submission sends an activation email to that address.
 - Everything else is plain HTML.

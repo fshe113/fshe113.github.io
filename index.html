@@ -61,7 +61,8 @@
   .name { font-size: clamp(44px, 5.4vw, 60px); line-height: 1; font-weight: 700; letter-spacing: -0.045em; color: var(--text); margin: 0; }
   .name a { text-decoration: none; }
   .role { font-size: 19px; font-weight: 500; color: var(--text); margin: 14px 0 0; letter-spacing: -0.01em; }
-  .pitch { max-width: 34ch; margin: 14px 0 0; }
+  .focus { font: 500 12.5px var(--mono); color: var(--accent); margin: 8px 0 0; }
+  .pitch { max-width: 34ch; margin: 16px 0 0; }
 
   .toc { list-style: none; margin: 56px 0 0; padding: 0; display: grid; gap: 4px; }
   .toc a { display: inline-flex; align-items: center; gap: 16px; padding: 8px 0; text-decoration: none; font-size: 14px; font-weight: 500; color: var(--dim); transition: color .2s; }
@@ -172,6 +173,7 @@
   .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 40px; }
   .skills h3 { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--text); }
   .skills p { margin: 0; font-size: 15px; }
+  .skills .wide { grid-column: 1 / -1; }
 
   /* ---------- contact ---------- */
   .contact h2 { font-size: clamp(34px, 4vw, 46px); line-height: 1.05; font-weight: 700; letter-spacing: -0.04em; color: var(--text); margin: 0 0 14px; }
@@ -239,6 +241,7 @@
   <header class="side">
     <h1 class="name"><a href="#top" id="top">Frank She</a></h1>
     <p class="role">Senior Full Stack AI Engineer</p>
+    <p class="focus">Backend-focused · Python · Java · TypeScript</p>
     <p class="pitch">I build the backend that enterprise AI runs on: LLM gateways, permission-aware retrieval and search that holds up under real traffic.</p>
 
     <nav aria-label="Sections">
@@ -265,8 +268,8 @@
   <main class="main">
     <section class="sec about" id="about" aria-labelledby="about-h">
       <h2 class="sec-h" id="about-h">About</h2>
-      <p>I'm a backend-focused engineer with ten years of building distributed systems at <strong>Workday</strong>, <strong>Yelp</strong>, <strong>Inkling</strong> and <strong>MeridianLink</strong>, mostly in Java, Python and TypeScript.</p>
-      <p>At Workday I built the services behind the <strong>AI Gateway</strong> and <strong>Illuminate agents</strong>: routing requests to LLMs, retrieval that respects each user's permissions, agents that call real APIs with a human in the loop, and the evaluation pipeline that decides whether a release ships.</p>
+      <p>I'm a backend-focused senior full-stack engineer with 9+ years of building distributed systems at <strong>Workday</strong>, <strong>Yelp</strong>, <strong>Inkling</strong> and <strong>MeridianLink</strong>, mostly in Java, Python and TypeScript.</p>
+      <p>At Workday I built Java and Python services for the <strong>AI Gateway</strong> and <strong>Illuminate agents</strong> over enterprise HR data: LLM routing, retrieval that respects each user's permissions, agents that call real APIs with a human in the loop, and the evaluation pipeline that decides whether a release ships.</p>
       <p>Before that I moved Yelp's business search onto Nrtsearch and shipped React product features. I like work where correctness, privacy and latency all matter at once.</p>
       <div class="facts">
         <div><b>−25%</b><span>search p99 at Yelp</span></div>
@@ -358,17 +361,20 @@
     <section class="sec" id="skills" aria-labelledby="skills-h">
       <h2 class="sec-h" id="skills-h" style="display:block">Tools</h2>
       <div class="skills">
-        <div><h3>AI and LLMs</h3><p>LLM integration, RAG, embeddings, vector search, function calling, agents, evaluation, guardrails, prompt engineering</p></div>
-        <div><h3>Backend</h3><p>Java, Python, REST and gRPC APIs, microservices, distributed systems, event-driven design, Kafka, .NET</p></div>
+        <div><h3>Languages</h3><p>Java, Python, TypeScript, JavaScript, SQL, C#</p></div>
+        <div><h3>AI and LLMs</h3><p>LLM integration, RAG, embeddings, vector search, function calling, AI agents, LLM evaluation, guardrails, prompt engineering</p></div>
+        <div><h3>Backend</h3><p>REST API design, gRPC, microservices, distributed systems, event-driven architectures, Kafka, .NET</p></div>
+        <div><h3>Frontend</h3><p>React, TypeScript, Workday Canvas Kit</p></div>
         <div><h3>Data and search</h3><p>PostgreSQL, MySQL, SQL Server, Lucene, Elasticsearch</p></div>
-        <div><h3>Cloud and frontend</h3><p>AWS, Docker, Kubernetes, CI/CD, React, TypeScript, Workday Canvas Kit</p></div>
+        <div><h3>Cloud and DevOps</h3><p>AWS, Docker, Kubernetes, CI/CD</p></div>
+        <div class="wide"><h3>Testing and QA</h3><p>Code review, unit and integration testing, debugging, edge-case analysis, regression testing, technical documentation</p></div>
       </div>
     </section>
 
     <section class="sec contact" id="contact" aria-labelledby="contact-h">
       <h2 id="contact-h">From demo to production.</h2>
       <p class="lead">Have an AI feature stuck between prototype and production, or a backend or AI platform role to fill? Send a note and I'll reply within two business days.</p>
-      <form class="cform" id="cform" action="https://formsubmit.co/shefrank000@gmail.com" method="POST" novalidate>
+      <form class="cform" id="cform" action="https://formsubmit.co/powsty013@gmail.com" method="POST" novalidate>
         <input type="hidden" name="_subject" value="New message from fshe113.github.io">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
@@ -410,21 +416,23 @@
   const pos = ([y, m]) => ((y + (m - 1) / 12) - START) / (END - START) * 100;
   const xp = [
     { from: [2022, 5], to: [2026, 11], when: "2022 — 2026", title: "Senior Software Engineer", co: "Workday",
-      pts: ["Built Java microservices on AWS for the AI Gateway, routing Extend and Illuminate requests to LLMs with tenant-scoped auth, PII redaction and token quotas, from launch in September 2023.",
-            "Designed permission-aware RAG for Illuminate agents and led the system design for agent function calling with human approval for writes.",
-            "Created the Python evaluation pipeline that blocks regressions in CI/CD.",
-            "On Extend (2022–23), shipped Java APIs and React/TypeScript console screens that cut deploys from ~30 to ~10 minutes."],
-      stack: ["Java", "Python", "AWS", "React", "TypeScript"] },
+      pts: ["Built Java microservices on AWS for the Workday AI Gateway from its September 2023 launch, routing Extend and later Illuminate requests to LLMs with tenant-scoped auth, PII redaction and token quotas.",
+            "Designed permission-aware RAG for Illuminate agents: Workday business objects indexed for vector search, with each user's security groups checked at query time to keep restricted HR data out of results.",
+            "Led system design for agent function calling into Workday REST APIs through the Agent Gateway, with JSON schema validation, audit logs and human approval for write actions.",
+            "Created a Docker-based Python pipeline that scores LLM groundedness, refusal accuracy and latency on ~500 labeled prompts and blocks regressions in CI/CD.",
+            "On Workday Extend (2022–23), shipped Java REST APIs and React/TypeScript developer console screens on Canvas Kit, cutting app deployment from ~30 to ~10 minutes."],
+      stack: ["Java", "Python", "AWS", "Docker", "React", "TypeScript"] },
     { from: [2019, 12], to: [2022, 5], when: "2019 — 2022", title: "Software Engineer", co: "Yelp",
-      pts: ["Moved business-search indexing from Elasticsearch to Nrtsearch, cutting search p99 by ~25%.",
-            "Delivered COVID-19 health and safety attributes end to end in 2020: Python APIs, MySQL schema and React forms."],
-      stack: ["Python", "Java", "Kafka", "gRPC", "Kubernetes", "React"] },
+      pts: ["Moved business search indexing from Elasticsearch to Nrtsearch, Yelp's Lucene-based engine, cutting search p99 latency by ~25%. Updates streamed through Python Kafka consumers over gRPC to Java indexers on Kubernetes.",
+            "Ran shadow traffic before each cutover, comparing result overlap and p99 latency to catch ranking gaps early.",
+            "Delivered COVID-19 health and safety attributes end to end in 2020: Python APIs, MySQL schema and React forms that let business owners update hours and safety measures."],
+      stack: ["Python", "Java", "Kafka", "gRPC", "Kubernetes", "MySQL", "React"] },
     { from: [2018, 1], to: [2019, 12], when: "2018 — 2019", title: "Software Engineer", co: "Inkling",
-      pts: ["Built REST APIs and a React authoring UI for Learning Pathways, assembling reusable modules into role-based courses.",
-            "Wrote PostgreSQL aggregation jobs that gave frontline managers completion and quiz results by team."],
+      pts: ["Developed REST APIs and a React authoring UI for Inkling Learning Pathways, letting enterprise trainers build role-based courses from reusable content modules.",
+            "Wrote PostgreSQL aggregation jobs for Inkling Advanced Reporting & Analytics, giving frontline managers completion and quiz results by team."],
       stack: ["REST", "React", "PostgreSQL"] },
     { from: [2016, 9], to: [2017, 7], when: "2016 — 2017", title: "Software Engineer", co: "MeridianLink",
-      pts: ["Extended LoansPQ with C#/.NET services and SQL Server stored procedures for credit-bureau pulls and loan decisioning."],
+      pts: ["Extended LoansPQ, MeridianLink's consumer loan origination system, with C#/.NET services and SQL Server stored procedures for credit bureau pulls and loan decisions at credit unions."],
       stack: ["C#", ".NET", "SQL Server"] }
   ];
   document.getElementById("xp-list").innerHTML = xp.map(x => {
